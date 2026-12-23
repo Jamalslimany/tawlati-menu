@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مقهى الأصالة — القائمة والطلب</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif}
+body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#2A1A12,#4A2E1F 60%,#6B4226);color:#FFF7EC;border-radius:26px;padding:24px 22px;box-shadow:0 10px 28px rgba(42,26,18,.28)}
+.hero h1{font-size:28px}
+.hero .welcome{color:#E8B06A;margin-top:6px;font-size:15px}
+.badge{display:inline-block;background:#C98A3D;color:#fff;font-weight:700;border-radius:999px;padding:7px 16px;margin-top:14px;font-size:15px;cursor:pointer}
+.search{width:100%;margin-top:16px;padding:14px 16px;border:1px solid #F0E2D0;border-radius:16px;font-size:16px;background:#fff;outline:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid #F0E2D0;background:#fff;color:#4A2E1F;font-weight:700;border-radius:999px;padding:9px 18px;font-size:15px;cursor:pointer}
+.chip.on{background:#2A1A12;color:#fff;border-color:#2A1A12}
+.card{display:flex;gap:14px;background:#fff;border:1px solid #F0E2D0;border-radius:22px;padding:14px;margin-top:14px;box-shadow:0 3px 12px rgba(42,26,18,.06);align-items:center}
+.thumb{width:86px;height:86px;border-radius:18px;flex:0 0 86px;display:flex;align-items:center;justify-content:center;font-size:38px;color:#fff;overflow:hidden;background:linear-gradient(135deg,#C98A3D,#8A5A24)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.info{flex:1;min-width:0}
+.info h3{font-size:18px}
+.desc{color:#8A7663;font-size:14px;margin-top:3px}
+.price{color:#C98A3D;font-weight:800;font-size:18px;margin-top:8px}
+.cat{display:inline-block;background:#FBEEDC;color:#4A2E1F;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;margin-inline-start:8px;vertical-align:middle}
+.stepper{display:flex;flex-direction:column;align-items:center;gap:4px}
+.stepper button{width:40px;height:40px;border-radius:50%;border:1px solid #F0E2D0;background:#FBEEDC;color:#4A2E1F;font-size:22px;font-weight:800;cursor:pointer;line-height:1}
+.stepper button.plus{background:linear-gradient(90deg,#E8B06A,#C98A3D);color:#fff;border:none}
+.qty{font-weight:800;font-size:18px;min-height:24px}
+.cartbar{position:fixed;bottom:16px;inset-inline:16px;max-width:608px;margin:0 auto;background:#2A1A12;color:#FFF7EC;border-radius:22px;padding:16px 20px;display:none;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 12px 30px rgba(42,26,18,.4);z-index:5}
+.cartbar .go{color:#E8B06A}
+.overlay{position:fixed;inset:0;background:rgba(42,26,18,.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{background:#FFF7EC;width:100%;max-width:640px;border-radius:26px 26px 0 0;padding:24px 22px 30px;max-height:88vh;overflow-y:auto}
+.sheet h2{font-size:22px;margin-bottom:6px}
+.line{display:flex;justify-content:space-between;padding:7px 0;font-size:16px}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:19px;border-top:1px solid #F0E2D0;margin-top:10px;padding-top:12px}
+.total b{color:#C98A3D}
+.sheet input{width:100%;margin-top:12px;padding:14px 16px;border:1px solid #F0E2D0;border-radius:16px;font-size:16px;background:#fff;outline:none}
+.send{width:100%;margin-top:18px;padding:17px;border:none;border-radius:18px;background:linear-gradient(90deg,#E8B06A,#C98A3D);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.send.wa{background:#22B45E}
+.back{width:100%;margin-top:10px;padding:13px;border:1px solid #F0E2D0;border-radius:16px;background:#fff;color:#4A2E1F;font-size:16px;font-weight:700;cursor:pointer}
+.empty{text-align:center;color:#8A7663;padding:44px 0;font-size:17px}
+.toast{position:fixed;top:18px;inset-inline:16px;max-width:608px;margin:0 auto;background:#2A1A12;color:#FFF7EC;border-radius:16px;padding:15px 18px;font-weight:700;display:none;z-index:20;text-align:center;box-shadow:0 10px 26px rgba(42,26,18,.4)}
+.foot{text-align:center;color:#B9A58E;font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1 id="cafe"></h1>
+  <div class="welcome" id="welcome"></div>
+  <span class="badge" id="tableBadge" onclick="askTable()"></span>
+</div>
+<input class="search" id="search" placeholder="🔍 ابحث عن مشروب أو طبق…" oninput="render()">
+<div class="chips" id="chips"></div>
+<div id="list"></div>
+<div class="foot">أُنشئت القائمة بتطبيق طاولتي ☕</div>
+
+<div class="cartbar" id="cartbar" onclick="openSheet()">
+  <span id="cartinfo"></span><span class="go">مراجعة الطلب ←</span>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <h2>مراجعة الطلب</h2>
+    <div id="sheetTable" style="font-weight:700;color:#4A2E1F"></div>
+    <div id="sheetLines"></div>
+    <div class="total"><span>المجموع</span><b id="sheetTotal"></b></div>
+    <input id="custName" placeholder="اسمك (اختياري)">
+    <input id="custNote" placeholder="ملاحظة: بدون سكر، حار… (اختياري)">
+    <button class="send" id="sendBtn" onclick="sendOrder()"></button>
+    <button class="back" onclick="closeSheet()">رجوع للقائمة</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var MENU = {"cafe":"مقهى الأصالة","whatsapp":"","currency":"درهم","welcome":"أهلًا بك! اختر ما يعجبك وسنحضّره لك فورًا ☕","channel":"both","topic":"tawlati-4bc694f57e684564f02124ac","products":[{"name":"إسبريسو","price":12,"cat":"قهوة","desc":"قهوة مركّزة غنية بالنكهة","img":""},{"name":"كابتشينو","price":18,"cat":"قهوة","desc":"حليب مبخّر ورغوة كثيفة ورشّة كاكاو","img":""},{"name":"لاتيه كراميل","price":22,"cat":"قهوة","desc":"قهوة بالحليب مع صوص الكراميل","img":""},{"name":"عصير برتقال طازج","price":20,"cat":"عصائر","desc":"يُعصر عند الطلب، بدون سكر مضاف","img":""},{"name":"سموذي مانجو","price":25,"cat":"عصائر","desc":"مانجو طبيعي مع الحليب والعسل","img":""},{"name":"تشيز كيك التوت","price":28,"cat":"حلويات","desc":"قاعدة بسكويت وكريمة غنية","img":""},{"name":"كرواسون بالزبدة","price":14,"cat":"فطور ومخبوزات","desc":"يُخبز طازجًا كل صباح","img":""},{"name":"فطور الأصالة","price":45,"cat":"فطور ومخبوزات","desc":"بيض، جبن، زيتون، خبز بلدي وشاي أو قهوة","img":""}]};
+var params = new URLSearchParams(location.search);
+var hashMatch = location.hash.match(/t=([^&]+)/);
+var table = hashMatch ? decodeURIComponent(hashMatch[1]) : (params.get('t') || '1');
+var cart = {};
+var selCat = 'الكل';
+
+function money(v){ var s = (v % 1 === 0) ? String(v) : v.toFixed(2); return s + ' ' + MENU.currency; }
+function emoji(cat){
+  if(cat.indexOf('قهوة') >= 0) return '☕';
+  if(cat.indexOf('عصير') >= 0 || cat.indexOf('بارد') >= 0) return '🧃';
+  if(cat.indexOf('حلو') >= 0 || cat.indexOf('كيك') >= 0) return '🍰';
+  if(cat.indexOf('فطور') >= 0 || cat.indexOf('مخبوز') >= 0) return '🥐';
+  if(cat.indexOf('شاي') >= 0) return '🍵';
+  if(cat.indexOf('بيتزا') >= 0) return '🍕';
+  if(cat.indexOf('برغر') >= 0 || cat.indexOf('سندويش') >= 0) return '🍔';
+  return '🍽️';
+}
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+document.getElementById('cafe').textContent = '☕ ' + MENU.cafe;
+document.getElementById('welcome').textContent = MENU.welcome || '';
+function drawTable(){ document.getElementById('tableBadge').textContent = '🪑 طاولة ' + table; }
+drawTable();
+function askTable(){
+  var t = prompt('رقم طاولتك', table);
+  if(t && t.trim()){ table = t.trim(); drawTable(); }
+}
+
+function cats(){
+  var seen = {'الكل':1}, out = ['الكل'];
+  MENU.products.forEach(function(p){ if(!seen[p.cat]){ seen[p.cat]=1; out.push(p.cat); } });
+  return out;
+}
+function renderChips(){
+  document.getElementById('chips').innerHTML = cats().map(function(c){
+    return '<button class="chip' + (c===selCat?' on':'') + '" onclick="selCat=\'' + esc(c) + '\';render()">' + esc(c) + '</button>';
+  }).join('');
+}
+function cartItems(){
+  var out = [];
+  MENU.products.forEach(function(p,i){ if(cart[i]) out.push({name:p.name,qty:cart[i],price:p.price}); });
+  return out;
+}
+function cartTotal(){ return cartItems().reduce(function(s,it){ return s + it.price*it.qty; },0); }
+function cartCount(){ return cartItems().reduce(function(s,it){ return s + it.qty; },0); }
+
+function render(){
+  renderChips();
+  var q = document.getElementById('search').value.trim();
+  var html = '', any = false;
+  MENU.products.forEach(function(p,i){
+    if(selCat !== 'الكل' && p.cat !== selCat) return;
+    if(q && p.name.indexOf(q) < 0 && (p.desc||'').indexOf(q) < 0) return;
+    any = true;
+    var thumb = p.img ? '<div class="thumb"><img src="' + esc(p.img) + '" alt=""></div>'
+                      : '<div class="thumb">' + emoji(p.cat) + '</div>';
+    html += '<div class="card">' + thumb
+      + '<div class="info"><h3>' + esc(p.name) + '</h3>'
+      + (p.desc ? '<div class="desc">' + esc(p.desc) + '</div>' : '')
+      + '<div class="price">' + money(p.price) + '<span class="cat">' + esc(p.cat) + '</span></div></div>'
+      + '<div class="stepper"><button class="plus" onclick="chg(' + i + ',1)">+</button>'
+      + '<div class="qty">' + (cart[i]||0) + '</div>'
+      + '<button onclick="chg(' + i + ',-1)">−</button></div></div>';
+  });
+  document.getElementById('list').innerHTML = any ? html : '<div class="empty">🍃 لا توجد منتجات مطابقة</div>';
+  var bar = document.getElementById('cartbar');
+  if(cartCount() > 0){
+    bar.style.display = 'flex';
+    document.getElementById('cartinfo').textContent = '🛒 ' + cartCount() + '  •  ' + money(cartTotal());
+  } else bar.style.display = 'none';
+}
+function chg(i,d){
+  cart[i] = (cart[i]||0) + d;
+  if(cart[i] <= 0) delete cart[i];
+  render();
+}
+function openSheet(){
+  document.getElementById('sheetTable').textContent = '🪑 الطاولة ' + table;
+  document.getElementById('sheetLines').innerHTML = cartItems().map(function(it){
+    return '<div class="line"><span>' + esc(it.name) + ' × ' + it.qty + '</span><b>' + money(it.price*it.qty) + '</b></div>';
+  }).join('');
+  document.getElementById('sheetTotal').textContent = money(cartTotal());
+  var btn = document.getElementById('sendBtn');
+  if(MENU.channel === 'whatsapp'){ btn.textContent = 'إرسال الطلب عبر واتساب 💬'; btn.className = 'send wa'; }
+  else if(MENU.channel === 'app'){ btn.textContent = 'إرسال الطلب إلى المقهى ☕'; btn.className = 'send'; }
+  else { btn.textContent = 'إرسال الطلب (التطبيق + واتساب) 💬'; btn.className = 'send wa'; }
+  document.getElementById('overlay').style.display = 'flex';
+}
+function closeSheet(){ document.getElementById('overlay').style.display = 'none'; }
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  setTimeout(function(){ t.style.display = 'none'; }, 4200);
+}
+function orderText(name, note){
+  var lines = ['☕ طلب جديد — ' + MENU.cafe, '🪑 الطاولة: ' + table];
+  if(name) lines.push('👤 الاسم: ' + name);
+  lines.push('——————————');
+  cartItems().forEach(function(it){ lines.push('• ' + it.name + ' × ' + it.qty + ' — ' + money(it.price*it.qty)); });
+  lines.push('——————————');
+  lines.push('💰 المجموع: ' + money(cartTotal()));
+  if(note) lines.push('📝 ملاحظة: ' + note);
+  lines.push('أُرسل عبر تطبيق طاولتي');
+  return lines.join('\n');
+}
+function sendOrder(){
+  var name = document.getElementById('custName').value.trim();
+  var note = document.getElementById('custNote').value.trim();
+  var items = cartItems();
+  if(!items.length) return;
+  var wantWa = (MENU.channel === 'whatsapp' || MENU.channel === 'both') && MENU.whatsapp;
+  var wantApp = (MENU.channel === 'app' || MENU.channel === 'both') && MENU.topic;
+  var btn = document.getElementById('sendBtn');
+  btn.disabled = true; btn.textContent = 'جارٍ الإرسال…';
+  function done(appOk){
+    btn.disabled = false;
+    closeSheet();
+    if(wantWa){
+      window.open('https://wa.me/' + MENU.whatsapp + '?text=' + encodeURIComponent(orderText(name,note)), '_blank');
+      toast(appOk ? 'وصل طلبك إلى تطبيق المقهى، أكّد الإرسال في واتساب ☕' : 'أكّد إرسال طلبك في واتساب ☕');
+    } else if(appOk){
+      toast('وصل طلبك إلى المقهى، سيحضّرونه لك فورًا ☕');
+    } else {
+      toast('تعذّر الإرسال، تحقق من الاتصال وحاول مجددًا');
+      return;
+    }
+    cart = {}; render();
+  }
+  if(wantApp){
+    var payload = JSON.stringify({
+      id: Date.now(), cafe: MENU.cafe, table: table, customer: name, note: note,
+      items: items.map(function(it){ return [it.name, it.qty, it.price]; }),
+      total: cartTotal(), currency: MENU.currency, time: Date.now()
+    });
+    fetch('https://ntfy.sh/' + MENU.topic, {method:'POST', body: payload,
+      headers:{'Title':'Tawlati order','Content-Type':'application/json'}})
+      .then(function(r){ done(r.ok); })
+      .catch(function(){ done(false); });
+  } else done(false);
+}
+render();
+</script>
+</body>
+</html>
