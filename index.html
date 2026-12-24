@@ -210,10 +210,16 @@ function sendOrder(){
       items: items.map(function(it){ return [it.name, it.qty, it.price]; }),
       total: cartTotal(), currency: MENU.currency, time: Date.now()
     });
-    fetch('https://ntfy.sh/' + MENU.topic, {method:'POST', body: payload,
-      headers:{'Title':'Tawlati order','Content-Type':'application/json'}})
-      .then(function(r){ done(r.ok); })
-      .catch(function(){ done(false); });
+    // خوادم توصيل الطلبات: نجربها واحدًا واحدًا حتى ينجح الإرسال
+    var servers = ['https://ntfy.adminforge.de/','https://ntfy.envs.net/','https://ntfy.mzte.de/'];
+    function attempt(i){
+      if(i >= servers.length){ done(false); return; }
+      fetch(servers[i] + MENU.topic, {method:'POST', body: payload,
+        headers:{'Content-Type':'text/plain'}})
+        .then(function(r){ if(r.ok) done(true); else attempt(i+1); })
+        .catch(function(){ attempt(i+1); });
+    }
+    attempt(0);
   } else done(false);
 }
 render();
