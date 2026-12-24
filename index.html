@@ -13,6 +13,10 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 .hero{background:linear-gradient(135deg,#2A1A12,#4A2E1F 60%,#6B4226);color:#FFF7EC;border-radius:26px;padding:24px 22px;box-shadow:0 10px 28px rgba(42,26,18,.28)}
 .hero h1{font-size:28px}
 .hero .welcome{color:#E8B06A;margin-top:6px;font-size:15px}
+.wifi{margin-top:14px;background:rgba(232,176,106,.16);border:1.5px solid #C98A3D;border-radius:16px;padding:10px 14px;font-size:15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wifi b{color:#E8B06A}
+.wifi .pass{font-weight:800;letter-spacing:.5px}
+.wifi button{margin-inline-start:auto;background:#C98A3D;color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:800;font-family:inherit;cursor:pointer}
 .badge{display:inline-block;background:#C98A3D;color:#fff;font-weight:700;border-radius:999px;padding:7px 16px;margin-top:14px;font-size:15px;cursor:pointer}
 .search{width:100%;margin-top:16px;padding:14px 16px;border:1px solid #F0E2D0;border-radius:16px;font-size:16px;background:#fff;outline:none}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
@@ -63,6 +67,7 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 <div class="hero">
   <h1 id="cafe"></h1>
   <div class="welcome" id="welcome"></div>
+  <div class="wifi" id="wifi" style="display:none"></div>
   <span class="badge" id="tableBadge" onclick="askTable()"></span>
 </div>
 <input class="search" id="search" placeholder="🔍 ابحث عن مشروب أو طبق…" oninput="render()">
@@ -108,7 +113,7 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 <div class="toast" id="toast"></div>
 
 <script>
-var MENU = {"cafe":"مقهى الأصالة","whatsapp":"212629069551","currency":"درهم","welcome":"أهلًا بك! اختر ما يعجبك وسنحضّره لك فورًا ☕","channel":"both","topic":"tawlati-4bc694f57e684564f02124ac","products":[{"name":"إسبريسو","price":12,"cat":"قهوة","desc":"قهوة مركّزة غنية بالنكهة","img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/إسبريسو.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/إسبريسو.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/إسبريسو-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/إسبريسو-3.jpg"]},{"name":"كابتشينو","price":18,"cat":"قهوة","desc":"حليب مبخّر ورغوة كثيفة ورشّة كاكاو","img":"","imgs":[]},{"name":"لاتيه كراميل","price":22,"cat":"قهوة","desc":"قهوة بالحليب مع صوص الكراميل","img":"","imgs":[]},{"name":"عصير برتقال طازج","price":20,"cat":"عصائر","desc":"يُعصر عند الطلب، بدون سكر مضاف","img":"","imgs":[]},{"name":"سموذي مانجو","price":25,"cat":"عصائر","desc":"مانجو طبيعي مع الحليب والعسل","img":"","imgs":[]},{"name":"تشيز كيك التوت","price":28,"cat":"حلويات","desc":"قاعدة بسكويت وكريمة غنية","img":"","imgs":[]},{"name":"كرواسون بالزبدة","price":14,"cat":"فطور ومخبوزات","desc":"يُخبز طازجًا كل صباح","img":"","imgs":[]},{"name":"فطور الأصالة","price":45,"cat":"فطور ومخبوزات","desc":"بيض، جبن، زيتون، خبز بلدي وشاي أو قهوة","img":"","imgs":[]}]};
+var MENU = {"cafe":"مقهى الأصالة","whatsapp":"212629069551","currency":"درهم","welcome":"أهلًا بك! اختر ما يعجبك وسنحضّره لك فورًا ☕","wifiName":"","wifiPass":"","channel":"both","topic":"tawlati-4bc694f57e684564f02124ac","products":[{"name":"إسبريسو","price":12,"cat":"قهوة","desc":"قهوة مركّزة غنية بالنكهة","img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/إسبريسو.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/إسبريسو.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/إسبريسو-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/إسبريسو-3.jpg"]},{"name":"كابتشينو","price":18,"cat":"قهوة","desc":"حليب مبخّر ورغوة كثيفة ورشّة كاكاو","img":"","imgs":[]},{"name":"لاتيه كراميل","price":22,"cat":"قهوة","desc":"قهوة بالحليب مع صوص الكراميل","img":"","imgs":[]},{"name":"عصير برتقال طازج","price":20,"cat":"عصائر","desc":"يُعصر عند الطلب، بدون سكر مضاف","img":"","imgs":[]},{"name":"سموذي مانجو","price":25,"cat":"عصائر","desc":"مانجو طبيعي مع الحليب والعسل","img":"","imgs":[]},{"name":"تشيز كيك التوت","price":28,"cat":"حلويات","desc":"قاعدة بسكويت وكريمة غنية","img":"","imgs":[]},{"name":"كرواسون بالزبدة","price":14,"cat":"فطور ومخبوزات","desc":"يُخبز طازجًا كل صباح","img":"","imgs":[]},{"name":"فطور الأصالة","price":45,"cat":"فطور ومخبوزات","desc":"بيض، جبن، زيتون، خبز بلدي وشاي أو قهوة","img":"","imgs":[]}]};
 var params = new URLSearchParams(location.search);
 var hashMatch = location.hash.match(/t=([^&]+)/);
 var table = hashMatch ? decodeURIComponent(hashMatch[1]) : (params.get('t') || '1');
@@ -130,6 +135,24 @@ function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')
 
 document.getElementById('cafe').textContent = '☕ ' + MENU.cafe;
 document.getElementById('welcome').textContent = MENU.welcome || '';
+if (MENU.wifiName || MENU.wifiPass) {
+  var w = document.getElementById('wifi');
+  w.style.display = 'flex';
+  w.innerHTML = '<span>📶 <b>Wi-Fi</b>' + (MENU.wifiName ? ': ' + esc(MENU.wifiName) : '') + '</span>' +
+    (MENU.wifiPass ? '<span>كلمة المرور: <span class="pass" dir="ltr">' + esc(MENU.wifiPass) + '</span></span>' +
+      '<button onclick="copyWifi(this)">نسخ</button>' : '');
+}
+function copyWifi(btn){
+  var done = function(){ btn.textContent = 'تم النسخ ✓'; setTimeout(function(){ btn.textContent = 'نسخ'; }, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(MENU.wifiPass).then(done, done);
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = MENU.wifiPass; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand('copy'); } catch(e) {}
+    ta.remove(); done();
+  }
+}
 function drawTable(){ document.getElementById('tableBadge').textContent = '🪑 طاولة ' + table; }
 drawTable();
 function askTable(){
