@@ -16,8 +16,8 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid #F0E2D0;background:#fff;color:#4A2E1F;font-weight:700;border-radius:999px;padding:9px 18px;font-size:15px;cursor:pointer}
 .chip.on{background:#2A1A12;color:#fff;border-color:#2A1A12}
-.card{display:flex;gap:14px;background:#fff;border:1px solid #F0E2D0;border-radius:22px;padding:14px;margin-top:14px;box-shadow:0 3px 12px rgba(42,26,18,.06);align-items:center}
-.thumb{width:86px;height:86px;border-radius:18px;flex:0 0 86px;display:flex;align-items:center;justify-content:center;font-size:38px;color:#fff;overflow:hidden;background:linear-gradient(135deg,#C98A3D,#8A5A24)}
+.card{display:flex;gap:14px;cursor:pointer;background:#fff;border:1px solid #F0E2D0;border-radius:22px;padding:14px;margin-top:14px;box-shadow:0 3px 12px rgba(42,26,18,.06);align-items:center}
+.thumb{position:relative;width:86px;height:86px;border-radius:18px;flex:0 0 86px;display:flex;align-items:center;justify-content:center;font-size:38px;color:#fff;overflow:hidden;background:linear-gradient(135deg,#C98A3D,#8A5A24)}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .info{flex:1;min-width:0}
 .info h3{font-size:18px}
@@ -42,6 +42,14 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 .back{width:100%;margin-top:10px;padding:13px;border:1px solid #F0E2D0;border-radius:16px;background:#fff;color:#4A2E1F;font-size:16px;font-weight:700;cursor:pointer}
 .empty{text-align:center;color:#8A7663;padding:44px 0;font-size:17px}
 .toast{position:fixed;top:18px;inset-inline:16px;max-width:608px;margin:0 auto;background:#2A1A12;color:#FFF7EC;border-radius:16px;padding:15px 18px;font-weight:700;display:none;z-index:20;text-align:center;box-shadow:0 10px 26px rgba(42,26,18,.4)}
+.detailImg{position:relative;width:100%;height:260px;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:96px;color:#fff;background:linear-gradient(135deg,#C98A3D,#8A5A24)}
+.detailImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.detailDesc{color:#6B5747;font-size:16px;line-height:1.7;margin-top:10px}
+.detailRow{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.detailStepper{display:flex;align-items:center;gap:14px}
+.detailStepper button{width:46px;height:46px;border-radius:50%;border:1px solid #F0E2D0;background:#FBEEDC;color:#4A2E1F;font-size:24px;font-weight:800;cursor:pointer;line-height:1}
+.detailStepper button.plus{background:linear-gradient(90deg,#E8B06A,#C98A3D);color:#fff;border:none}
+.detailStepper .qty{font-size:21px;min-width:28px;text-align:center}
 .foot{text-align:center;color:#B9A58E;font-size:13px;margin-top:28px}
 </style>
 </head>
@@ -70,6 +78,24 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
     <input id="custNote" placeholder="ملاحظة: بدون سكر، حار… (اختياري)">
     <button class="send" id="sendBtn" onclick="sendOrder()"></button>
     <button class="back" onclick="closeSheet()">رجوع للقائمة</button>
+  </div>
+</div>
+<div class="overlay" id="detailOverlay" onclick="if(event.target===this)closeDetail()">
+  <div class="sheet">
+    <div class="detailImg" id="detailImg"></div>
+    <h2 id="detailName" style="margin-top:16px"></h2>
+    <div><span class="price" id="detailPrice"></span><span class="cat" id="detailCat"></span></div>
+    <p class="detailDesc" id="detailDesc"></p>
+    <div class="detailRow">
+      <span style="font-weight:800;font-size:16px">الكمية</span>
+      <div class="detailStepper">
+        <button class="plus" onclick="detailChg(1)">+</button>
+        <span class="qty" id="detailQty">0</span>
+        <button onclick="detailChg(-1)">−</button>
+      </div>
+    </div>
+    <button class="send" onclick="closeDetail()">إضافة إلى الطلب ✓</button>
+    <button class="back" onclick="closeDetail()">رجوع للقائمة</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -130,15 +156,15 @@ function render(){
     if(selCat !== 'الكل' && p.cat !== selCat) return;
     if(q && p.name.indexOf(q) < 0 && (p.desc||'').indexOf(q) < 0) return;
     any = true;
-    var thumb = p.img ? '<div class="thumb"><img src="' + esc(p.img) + '" alt=""></div>'
+    var thumb = p.img ? '<div class="thumb">' + emoji(p.cat) + '<img src="' + esc(p.img) + '" alt="" onerror="this.remove()" style="position:absolute;inset:0"></div>'
                       : '<div class="thumb">' + emoji(p.cat) + '</div>';
-    html += '<div class="card">' + thumb
+    html += '<div class="card" onclick="openDetail(' + i + ')">' + thumb
       + '<div class="info"><h3>' + esc(p.name) + '</h3>'
       + (p.desc ? '<div class="desc">' + esc(p.desc) + '</div>' : '')
       + '<div class="price">' + money(p.price) + '<span class="cat">' + esc(p.cat) + '</span></div></div>'
-      + '<div class="stepper"><button class="plus" onclick="chg(' + i + ',1)">+</button>'
+      + '<div class="stepper"><button class="plus" onclick="event.stopPropagation();chg(' + i + ',1)">+</button>'
       + '<div class="qty">' + (cart[i]||0) + '</div>'
-      + '<button onclick="chg(' + i + ',-1)">−</button></div></div>';
+      + '<button onclick="event.stopPropagation();chg(' + i + ',-1)">−</button></div></div>';
   });
   document.getElementById('list').innerHTML = any ? html : '<div class="empty">🍃 لا توجد منتجات مطابقة</div>';
   var bar = document.getElementById('cartbar');
@@ -147,6 +173,25 @@ function render(){
     document.getElementById('cartinfo').textContent = '🛒 ' + cartCount() + '  •  ' + money(cartTotal());
   } else bar.style.display = 'none';
 }
+var detailIdx = -1;
+function openDetail(i){
+  detailIdx = i;
+  var p = MENU.products[i];
+  document.getElementById('detailImg').innerHTML = emoji(p.cat) + (p.img
+    ? '<img src="' + esc(p.img) + '" alt="" onerror="this.remove()">' : '');
+  document.getElementById('detailName').textContent = p.name;
+  document.getElementById('detailPrice').textContent = money(p.price);
+  document.getElementById('detailCat').textContent = p.cat;
+  document.getElementById('detailDesc').textContent = p.desc || 'لا يوجد وصف لهذا المنتج بعد.';
+  document.getElementById('detailQty').textContent = cart[i] || 0;
+  document.getElementById('detailOverlay').style.display = 'flex';
+}
+function detailChg(d){
+  if(detailIdx < 0) return;
+  chg(detailIdx, d);
+  document.getElementById('detailQty').textContent = cart[detailIdx] || 0;
+}
+function closeDetail(){ document.getElementById('detailOverlay').style.display = 'none'; }
 function chg(i,d){
   cart[i] = (cart[i]||0) + d;
   if(cart[i] <= 0) delete cart[i];
