@@ -194,8 +194,10 @@ function sendOrder(){
     btn.disabled = false;
     closeSheet();
     if(wantWa){
-      window.open('https://wa.me/' + MENU.whatsapp + '?text=' + encodeURIComponent(orderText(name,note)), '_blank');
       toast(appOk ? 'وصل طلبك إلى تطبيق المقهى، أكّد الإرسال في واتساب ☕' : 'أكّد إرسال طلبك في واتساب ☕');
+      // تنقّل في نفس الصفحة: فتح نافذة جديدة بعد الإرسال يمنعه المتصفح عادة
+      var waUrl = 'https://wa.me/' + MENU.whatsapp + '?text=' + encodeURIComponent(orderText(name,note));
+      setTimeout(function(){ window.location.href = waUrl; }, 700);
     } else if(appOk){
       toast('وصل طلبك إلى المقهى، سيحضّرونه لك فورًا ☕');
     } else {
