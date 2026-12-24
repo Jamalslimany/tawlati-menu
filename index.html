@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A1A12">
+<meta name="description" content="قائمة مقهى الأصالة — اطلب من طاولتك مباشرة">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
 <title>مقهى الأصالة — القائمة والطلب</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif}
@@ -44,6 +47,9 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 .toast{position:fixed;top:18px;inset-inline:16px;max-width:608px;margin:0 auto;background:#2A1A12;color:#FFF7EC;border-radius:16px;padding:15px 18px;font-weight:700;display:none;z-index:20;text-align:center;box-shadow:0 10px 26px rgba(42,26,18,.4)}
 .detailImg{position:relative;width:100%;height:260px;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:96px;color:#fff;background:linear-gradient(135deg,#C98A3D,#8A5A24)}
 .detailImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.detailThumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.detailThumbs img{width:64px;height:64px;border-radius:14px;object-fit:cover;cursor:pointer;border:3px solid transparent;flex:0 0 auto;background:#FBEEDC}
+.detailThumbs img.on{border-color:#C98A3D}
 .detailDesc{color:#6B5747;font-size:16px;line-height:1.7;margin-top:10px}
 .detailRow{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
 .detailStepper{display:flex;align-items:center;gap:14px}
@@ -62,7 +68,7 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 <input class="search" id="search" placeholder="🔍 ابحث عن مشروب أو طبق…" oninput="render()">
 <div class="chips" id="chips"></div>
 <div id="list"></div>
-<div class="foot">أُنشئت القائمة بتطبيق طاولتي ☕</div>
+<div class="foot">☕ مقهى الأصالة — أهلًا بكم دائمًا</div>
 
 <div class="cartbar" id="cartbar" onclick="openSheet()">
   <span id="cartinfo"></span><span class="go">مراجعة الطلب ←</span>
@@ -83,6 +89,7 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 <div class="overlay" id="detailOverlay" onclick="if(event.target===this)closeDetail()">
   <div class="sheet">
     <div class="detailImg" id="detailImg"></div>
+    <div class="detailThumbs" id="detailThumbs"></div>
     <h2 id="detailName" style="margin-top:16px"></h2>
     <div><span class="price" id="detailPrice"></span><span class="cat" id="detailCat"></span></div>
     <p class="detailDesc" id="detailDesc"></p>
@@ -101,7 +108,7 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 <div class="toast" id="toast"></div>
 
 <script>
-var MENU = {"cafe":"مقهى الأصالة","whatsapp":"212629069551","currency":"درهم","welcome":"أهلًا بك! اختر ما يعجبك وسنحضّره لك فورًا ☕","channel":"both","topic":"tawlati-4bc694f57e684564f02124ac","products":[{"name":"إسبريسو","price":12,"cat":"قهوة","desc":"قهوة مركّزة غنية بالنكهة","img":""},{"name":"كابتشينو","price":18,"cat":"قهوة","desc":"حليب مبخّر ورغوة كثيفة ورشّة كاكاو","img":""},{"name":"لاتيه كراميل","price":22,"cat":"قهوة","desc":"قهوة بالحليب مع صوص الكراميل","img":""},{"name":"عصير برتقال طازج","price":20,"cat":"عصائر","desc":"يُعصر عند الطلب، بدون سكر مضاف","img":""},{"name":"سموذي مانجو","price":25,"cat":"عصائر","desc":"مانجو طبيعي مع الحليب والعسل","img":""},{"name":"تشيز كيك التوت","price":28,"cat":"حلويات","desc":"قاعدة بسكويت وكريمة غنية","img":""},{"name":"كرواسون بالزبدة","price":14,"cat":"فطور ومخبوزات","desc":"يُخبز طازجًا كل صباح","img":""},{"name":"فطور الأصالة","price":45,"cat":"فطور ومخبوزات","desc":"بيض، جبن، زيتون، خبز بلدي وشاي أو قهوة","img":""}]};
+var MENU = {"cafe":"مقهى الأصالة","whatsapp":"212629069551","currency":"درهم","welcome":"أهلًا بك! اختر ما يعجبك وسنحضّره لك فورًا ☕","channel":"both","topic":"tawlati-4bc694f57e684564f02124ac","products":[{"name":"إسبريسو","price":12,"cat":"قهوة","desc":"قهوة مركّزة غنية بالنكهة","img":"","imgs":[]},{"name":"كابتشينو","price":18,"cat":"قهوة","desc":"حليب مبخّر ورغوة كثيفة ورشّة كاكاو","img":"","imgs":[]},{"name":"لاتيه كراميل","price":22,"cat":"قهوة","desc":"قهوة بالحليب مع صوص الكراميل","img":"","imgs":[]},{"name":"عصير برتقال طازج","price":20,"cat":"عصائر","desc":"يُعصر عند الطلب، بدون سكر مضاف","img":"","imgs":[]},{"name":"سموذي مانجو","price":25,"cat":"عصائر","desc":"مانجو طبيعي مع الحليب والعسل","img":"","imgs":[]},{"name":"تشيز كيك التوت","price":28,"cat":"حلويات","desc":"قاعدة بسكويت وكريمة غنية","img":"","imgs":[]},{"name":"كرواسون بالزبدة","price":14,"cat":"فطور ومخبوزات","desc":"يُخبز طازجًا كل صباح","img":"","imgs":[]},{"name":"فطور الأصالة","price":45,"cat":"فطور ومخبوزات","desc":"بيض، جبن، زيتون، خبز بلدي وشاي أو قهوة","img":"","imgs":[]}]};
 var params = new URLSearchParams(location.search);
 var hashMatch = location.hash.match(/t=([^&]+)/);
 var table = hashMatch ? decodeURIComponent(hashMatch[1]) : (params.get('t') || '1');
@@ -174,11 +181,22 @@ function render(){
   } else bar.style.display = 'none';
 }
 var detailIdx = -1;
+function detailShow(imgIdx){
+  var p = MENU.products[detailIdx];
+  var imgs = (p.imgs && p.imgs.length) ? p.imgs : (p.img ? [p.img] : []);
+  var src = imgs[imgIdx] || '';
+  document.getElementById('detailImg').innerHTML = emoji(p.cat) + (src
+    ? '<img src="' + esc(src) + '" alt="" onerror="this.remove()">' : '');
+  var thumbs = document.getElementById('detailThumbs');
+  thumbs.innerHTML = imgs.length > 1 ? imgs.map(function(u,j){
+    return '<img src="' + esc(u) + '" class="' + (j===imgIdx?'on':'') +
+      '" onclick="detailShow(' + j + ')" onerror="this.style.visibility=\'hidden\'">';
+  }).join('') : '';
+}
 function openDetail(i){
   detailIdx = i;
   var p = MENU.products[i];
-  document.getElementById('detailImg').innerHTML = emoji(p.cat) + (p.img
-    ? '<img src="' + esc(p.img) + '" alt="" onerror="this.remove()">' : '');
+  detailShow(0);
   document.getElementById('detailName').textContent = p.name;
   document.getElementById('detailPrice').textContent = money(p.price);
   document.getElementById('detailCat').textContent = p.cat;
@@ -223,7 +241,7 @@ function orderText(name, note){
   lines.push('——————————');
   lines.push('💰 المجموع: ' + money(cartTotal()));
   if(note) lines.push('📝 ملاحظة: ' + note);
-  lines.push('أُرسل عبر تطبيق طاولتي');
+  lines.push('شكرًا لزيارتكم ☕');
   return lines.join('\n');
 }
 function sendOrder(){
