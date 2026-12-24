@@ -62,10 +62,18 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 .detailStepper button{width:46px;height:46px;border-radius:50%;border:1px solid #F0E2D0;background:#FBEEDC;color:#4A2E1F;font-size:24px;font-weight:800;cursor:pointer;line-height:1}
 .detailStepper button.plus{background:linear-gradient(90deg,#E8B06A,#C98A3D);color:#fff;border:none}
 .detailStepper .qty{font-size:21px;min-width:28px;text-align:center}
+.wifiScreen{position:fixed;inset:0;background:linear-gradient(160deg,#2A1A12,#4A2E1F);color:#FFF7EC;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}
+.wifiScreen .icon{font-size:72px}
+.wifiScreen h2{font-size:30px;margin:14px 0 6px}
+.wifiScreen .ssid{font-size:22px;color:#E8B06A;font-weight:800}
+.wifiScreen .bigpass{font-size:40px;font-weight:900;letter-spacing:1px;background:rgba(255,247,236,.12);border:2px dashed #C98A3D;border-radius:20px;padding:18px 26px;margin:22px 0;word-break:break-all}
+.wifiScreen button{background:#C98A3D;color:#fff;border:0;border-radius:999px;padding:15px 34px;font-size:19px;font-weight:800;font-family:inherit;cursor:pointer;margin:6px}
+.wifiScreen .ghost{background:transparent;border:1.5px solid #E8B06A;color:#E8B06A}
 .foot{text-align:center;color:#B9A58E;font-size:13px;margin-top:28px}
 </style>
 </head>
 <body>
+<div class="wifiScreen" id="wifiScreen"></div>
 <div class="hero">
   <h1 id="cafe"></h1>
   <div class="welcome" id="welcome"></div>
@@ -115,7 +123,7 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 <div class="toast" id="toast"></div>
 
 <script>
-var MENU = {"cafe":"","whatsapp":"","currency":"درهم","welcome":"أهلًا بك! اختر ما يعجبك وسنحضّره لك فورًا ☕","wifiName":"Faylox","wifiPass":"Faylox2012","channel":"app","topic":"tawlati-24dbfe13fd5fda46c712356a","updatedAt":1798137013653,"source":"phone","products":[{"name":"كافي","price":11,"cat":"قهوة","desc":"I don't want draft access on that again","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-2.jpg"]}]};
+var MENU = {"cafe":"","whatsapp":"","currency":"درهم","welcome":"أهلًا بك! اختر ما يعجبك وسنحضّره لك فورًا ☕","wifiName":"Faylox","wifiPass":"Faylox2012","channel":"app","topic":"tawlati-24dbfe13fd5fda46c712356a","updatedAt":1798137746274,"source":"phone","products":[{"name":"كافي","price":11,"cat":"قهوة","desc":"I don't want draft access on that again","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-2.jpg"]}]};
 MENU.products = MENU.products.filter(function(p){ return p.available !== false; });
 var params = new URLSearchParams(location.search);
 var hashMatch = location.hash.match(/t=([^&]+)/);
@@ -140,8 +148,16 @@ document.getElementById('cafe').textContent = '☕ ' + MENU.cafe;
 document.getElementById('welcome').textContent = MENU.welcome || '';
 if (MENU.wifiName || MENU.wifiPass) {
   var w = document.getElementById('wifi');
-  if (location.hash.indexOf('wifi') >= 0) { w.classList.add('big');
-    setTimeout(function(){ w.scrollIntoView({behavior:'smooth',block:'center'}); }, 300); }
+  if (location.hash.indexOf('wifi') >= 0) {
+    var ws = document.getElementById('wifiScreen');
+    ws.innerHTML = '<div class="icon">📶</div><h2>واي فاي المقهى</h2>' +
+      (MENU.wifiName ? '<div class="ssid">' + esc(MENU.wifiName) + '</div>' : '') +
+      (MENU.wifiPass ? '<div style="margin-top:16px;font-size:17px">كلمة المرور</div>' +
+        '<div class="bigpass" dir="ltr">' + esc(MENU.wifiPass) + '</div>' +
+        '<button onclick="copyWifi(this)">نسخ كلمة المرور</button>' : '') +
+      '<button class="ghost" onclick="document.getElementById(\'wifiScreen\').style.display=\'none\'">عرض القائمة والطلب ←</button>';
+    ws.style.display = 'flex';
+  }
   w.style.display = 'flex';
   w.innerHTML = '<span>📶 <b>Wi-Fi</b>' + (MENU.wifiName ? ': ' + esc(MENU.wifiName) : '') + '</span>' +
     (MENU.wifiPass ? '<span>كلمة المرور: <span class="pass" dir="ltr">' + esc(MENU.wifiPass) + '</span></span>' +
