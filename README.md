@@ -1,1 +1,0 @@
-# tawlati-menu
