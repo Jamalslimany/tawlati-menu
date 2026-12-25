@@ -1,1 +1,1 @@
-{"orders":[],"invCounter":0}
+{"orders":[{"id":1798238450412,"cafe":"الأصالة","table":"1","customer":"","note":"","items":[{"name":"قهوة","qty":2,"price":11}],"total":22,"currency":"درهم","time":1798238450412,"done":false,"inv":1,"invCode":"20261225-224050-1"}],"invCounter":1}
