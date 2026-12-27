@@ -103,8 +103,8 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
     <div id="sheetTable" style="font-weight:700;color:#4A2E1F"></div>
     <div id="sheetLines"></div>
     <div class="total"><span>المجموع</span><b id="sheetTotal"></b></div>
-    <input id="custName" placeholder="اسمك (اختياري)">
-    <input id="custNote" placeholder="ملاحظة: بدون سكر، حار… (اختياري)">
+    <input id="custName" maxlength="100" placeholder="اسمك (اختياري)">
+    <input id="custNote" maxlength="500" placeholder="ملاحظة: بدون سكر، حار… (اختياري)">
     <button class="send" id="sendBtn" onclick="sendOrder()"></button>
     <button class="back" onclick="closeSheet()">رجوع للقائمة</button>
   </div>
@@ -141,7 +141,7 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 <div class="toast" id="toast"></div>
 
 <script>
-var MENU = {"cafe":"الأصالة","whatsapp":"212629069551","currency":"درهم","welcome":"أهلًا بك! اختر ما يعجبك وسنحضّره لك فورًا ☕","wifiName":"Faylox","wifiPass":"Faylox2012","channel":"app","topic":"tawlati-24dbfe13fd5fda46c712356a","updatedAt":1798334767585,"source":"phone","nextInvoice":52,"products":[{"name":"قهوة","price":11,"cat":"قهوة","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-3.jpg"]},{"name":"كابتشينو","price":15,"cat":"قهوة","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-3.jpg"]},{"name":"كافي كريم","price":12,"cat":"قهوة","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-3.jpg"]},{"name":"كوكا كولا","price":13,"cat":"مشروبات باردة","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-3.jpg"]},{"name":"موخيطو ولماس","price":13,"cat":"مشروبات باردة","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-3.jpg"]},{"name":"فطور نورمال","price":24,"cat":"فطور ومخبوزات","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-3.jpg"]},{"name":"فطور فاسي","price":28,"cat":"فطور ومخبوزات","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-3.jpg"]}]};
+var MENU = {"cafe":"الأصالة","whatsapp":"212629069551","currency":"درهم","welcome":"أهلًا بك! اختر ما يعجبك وسنحضّره لك فورًا ☕","wifiName":"Faylox","wifiPass":"Faylox2012","channel":"app","topic":"tawlati-24dbfe13fd5fda46c712356a","updatedAt":1798377073164,"source":"phone","nextInvoice":52,"products":[{"name":"قهوة","price":11,"cat":"قهوة","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-3.jpg"]},{"name":"كابتشينو","price":15,"cat":"قهوة","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-3.jpg"]},{"name":"كافي كريم","price":12,"cat":"قهوة","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-3.jpg"]},{"name":"كوكا كولا","price":13,"cat":"مشروبات باردة","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-3.jpg"]},{"name":"موخيطو ولماس","price":13,"cat":"مشروبات باردة","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-3.jpg"]},{"name":"فطور نورمال","price":24,"cat":"فطور ومخبوزات","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-3.jpg"]},{"name":"فطور فاسي","price":28,"cat":"فطور ومخبوزات","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-3.jpg"]}]};
 MENU.products = MENU.products.filter(function(p){ return p.available !== false; });
 // تحديث ذاتي: إن كانت هذه النسخة قديمة من ذاكرة المتصفح، اجلب الأحدث فورًا
 (function(){
@@ -160,7 +160,17 @@ MENU.products = MENU.products.filter(function(p){ return p.available !== false; 
 })();
 var params = new URLSearchParams(location.search);
 var hashMatch = location.hash.match(/t=([^&]+)/);
-var table = hashMatch ? decodeURIComponent(hashMatch[1]) : (params.get('t') || '1');
+var table = '1';
+try { table = hashMatch ? decodeURIComponent(hashMatch[1]) : (params.get('t') || '1'); }
+catch(e) { table = hashMatch ? hashMatch[1] : (params.get('t') || '1'); }
+// رقم الطاولة عدد صحيح 1..999 فقط (الخادم يرفض غيره)
+function validTable(v){
+  var s = String(v == null ? '' : v).trim();
+  if(!/^\d+$/.test(s)) return null;
+  var n = parseInt(s, 10);
+  return (n >= 1 && n <= 999) ? String(n) : null;
+}
+table = validTable(table) || '1';
 var cart = {};
 var selCat = 'الكل';
 
@@ -175,7 +185,7 @@ function emoji(cat){
   if(cat.indexOf('برغر') >= 0 || cat.indexOf('سندويش') >= 0) return '🍔';
   return '🍽️';
 }
-function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 
 document.getElementById('cafe').textContent = '☕ ' + MENU.cafe;
 document.getElementById('welcome').textContent = MENU.welcome || '';
@@ -210,8 +220,11 @@ function copyWifi(btn){
 function drawTable(){ document.getElementById('tableBadge').textContent = '🪑 طاولة ' + table; }
 drawTable();
 function askTable(){
-  var t = prompt('رقم طاولتك', table);
-  if(t && t.trim()){ table = t.trim(); drawTable(); }
+  var t = prompt('رقم طاولتك (من 1 إلى 999)', table);
+  if(t === null) return;
+  var v = validTable(t);
+  if(v){ table = v; drawTable(); }
+  else toast('رقم الطاولة يجب أن يكون من 1 إلى 999');
 }
 
 function cats(){
@@ -289,6 +302,7 @@ function detailChg(d){
 function closeDetail(){ document.getElementById('detailOverlay').style.display = 'none'; }
 function chg(i,d){
   cart[i] = (cart[i]||0) + d;
+  if(cart[i] > 99) cart[i] = 99; // حد الكمية لكل منتج (الخادم يرفض أكثر)
   if(cart[i] <= 0) delete cart[i];
   render();
 }
@@ -298,12 +312,6 @@ function openSheet(){
     return '<div class="line"><span>' + esc(it.name) + ' × ' + it.qty + '</span><b>' + money(it.price*it.qty) + '</b></div>';
   }).join('');
   document.getElementById('sheetTotal').textContent = money(cartTotal());
-  var orderId = Date.now();
-  var claimedInvoice = MENU.nextInvoice > 0 ? MENU.nextInvoice : 0;
-  var d = new Date(orderId);
-  var pad = function(n,l){ return String(n).padStart(l||2,'0'); };
-  var invoiceCode = d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '-' +
-    pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + '-' + table;
   var btn = document.getElementById('sendBtn');
   if(MENU.channel === 'whatsapp'){ btn.textContent = 'إرسال الطلب عبر واتساب 💬'; btn.className = 'send wa'; }
   else if(MENU.channel === 'app'){ btn.textContent = 'إرسال الطلب إلى المقهى ☕'; btn.className = 'send'; }
@@ -328,14 +336,15 @@ function orderText(name, note){
   return lines.join('\n');
 }
 function sendOrder(){
-  var name = document.getElementById('custName').value.trim();
-  var note = document.getElementById('custNote').value.trim();
+  var name = document.getElementById('custName').value.trim().slice(0,100);
+  var note = document.getElementById('custNote').value.trim().slice(0,500);
   var items = cartItems();
   if(!items.length) return;
   var wantWa = (MENU.channel === 'whatsapp' || MENU.channel === 'both') && MENU.whatsapp;
   var wantApp = (MENU.channel === 'app' || MENU.channel === 'both') && MENU.topic;
   var orderId = Date.now();
-  var claimedInvoice = MENU.nextInvoice > 0 ? MENU.nextInvoice : 0;
+  // الخادم وحده يرقّم الفاتورة: لا رقم عند الزبون قبل رد الخادم
+  var serverInvNo = 0;
   var d = new Date(orderId);
   var pad = function(n,l){ return String(n).padStart(l||2,'0'); };
   var invoiceCode = d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '-' +
@@ -348,44 +357,55 @@ function sendOrder(){
     closeSheet();
     lastOrder = {id: orderId, cafe: MENU.cafe, table: table, customer: name, note: note,
       items: items, total: cartTotal(), currency: MENU.currency, time: orderId,
-      invoiceCode: invoiceCode, invoiceNo: claimedInvoice,
-      waUrl: wantWa ? 'https://wa.me/' + MENU.whatsapp + '?text=' + encodeURIComponent(orderText(name,note) + '\n🧾 فاتورة رقم: ' + (claimedInvoice ? String(claimedInvoice).padStart(3,'0') : invoiceCode)) : ''};
+      invoiceCode: invoiceCode, invoiceNo: serverInvNo,
+      waUrl: wantWa ? 'https://wa.me/' + MENU.whatsapp + '?text=' + encodeURIComponent(orderText(name,note) + '\n🧾 فاتورة رقم: ' + (serverInvNo ? String(serverInvNo).padStart(3,'0') : invoiceCode)) : ''};
     cart = {}; render();
     showInvoice(appOk);
   }
   function proceed(){
-  if(wantApp){
+    if(!wantApp){ done(false); return; }
     var payload = JSON.stringify({
       id: orderId, cafe: MENU.cafe, table: table, customer: name, note: note,
       items: items.map(function(it){ return [it.name, it.qty, it.price]; }),
-      total: cartTotal(), currency: MENU.currency, time: orderId, invCode: invoiceCode, invNo: claimedInvoice
+      total: cartTotal(), currency: MENU.currency, time: orderId, invCode: invoiceCode, invNo: 0
     });
-    // نرسل للخوادم الثلاثة معًا ونعيد المحاولة تلقائيًا حتى يصل الطلب
-    var servers = ['https://ntfy.adminforge.de/','https://ntfy.mzte.de/','https://ntfy.envs.net/','https://ntfy.hostux.net/'];
     var settled = false;
-    function attempt(round){
+    function finish(ok){ if(!settled){ settled = true; done(ok); } }
+    // الخادم أولًا وحده: هو من يرقّم الفاتورة، وإعادة المحاولة بنفس id آمنة
+    // لأن الخادم يعيد نفس الرقم دون تكرار الطلب
+    function serverAttempt(round){
       if(settled) return;
       btn.textContent = round > 1 ? 'جارٍ الإرسال… محاولة ' + round : 'جارٍ الإرسال…';
-      var failed = 0;
-      var sctrl = ('AbortController' in window) ? new AbortController() : null;
-      var stimer = sctrl ? setTimeout(function(){ sctrl.abort(); }, 8000) : null;
-      fetch('https://tawlati-server.faylox-contact.workers.dev/order?cafe=' + MENU.topic, {method:'POST', headers:{'content-type':'application/json'}, body: payload, signal: sctrl ? sctrl.signal : undefined})
-        .then(function(r){ return r.json().catch(function(){ return {}; }); })
-        .then(function(j){
-          if(stimer) clearTimeout(stimer);
-          if(j && j.ok){ if(j.invNo) claimedInvoice = j.invNo; if(!settled){ settled = true; done(true); } }
-          else if(++failed > servers.length && !settled){
-            if(round < 5) setTimeout(function(){ attempt(round + 1); }, 800);
-            else { settled = true; done(false); }
-          }
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
+      fetch('https://tawlati-server.faylox-contact.workers.dev/order?cafe=' + MENU.topic, {method:'POST', headers:{'content-type':'application/json'}, body: payload, signal: ctrl ? ctrl.signal : undefined})
+        .then(function(r){
+          return r.json().catch(function(){ return {}; })
+            .then(function(j){ return {status: r.status, j: j}; });
+        })
+        .then(function(res){
+          if(timer) clearTimeout(timer);
+          if(res.j && res.j.ok){
+            if(res.j.invNo) serverInvNo = res.j.invNo;
+            finish(true);
+          } else if(res.status >= 400 && res.status < 500){
+            ntfyAttempt(1); // رفض نهائي من الخادم: لا فائدة من إعادة المحاولة
+          } else if(round < 3){
+            setTimeout(function(){ serverAttempt(round + 1); }, 800);
+          } else ntfyAttempt(1);
         })
         .catch(function(){
-          if(stimer) clearTimeout(stimer);
-          if(++failed > servers.length && !settled){
-            if(round < 5) setTimeout(function(){ attempt(round + 1); }, 800);
-            else { settled = true; done(false); }
-          }
+          if(timer) clearTimeout(timer);
+          if(round < 3) setTimeout(function(){ serverAttempt(round + 1); }, 800);
+          else ntfyAttempt(1);
         });
+    }
+    // خوادم ntfy احتياط فقط عند فشل الخادم بعد محاولاته
+    function ntfyAttempt(round){
+      if(settled) return;
+      btn.textContent = 'جارٍ الإرسال…';
+      var servers = ['https://ntfy.adminforge.de/','https://ntfy.mzte.de/','https://ntfy.envs.net/','https://ntfy.hostux.net/'];
+      var failed = 0;
       servers.forEach(function(srv){
         var ctrl = ('AbortController' in window) ? new AbortController() : null;
         var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
@@ -393,55 +413,24 @@ function sendOrder(){
           headers:{'Content-Type':'text/plain'}, signal: ctrl ? ctrl.signal : undefined})
           .then(function(r){
             if(timer) clearTimeout(timer);
-            if(r.ok){ if(!settled){ settled = true; done(true); } }
-            else if(++failed > servers.length && !settled){
-              if(round < 5) setTimeout(function(){ attempt(round + 1); }, 800);
-              else { settled = true; done(false); }
+            if(r.ok) finish(true);
+            else if(++failed >= servers.length && !settled){
+              if(round < 2) setTimeout(function(){ ntfyAttempt(round + 1); }, 800);
+              else finish(false);
             }
           })
           .catch(function(){
             if(timer) clearTimeout(timer);
-            if(++failed > servers.length && !settled){
-              if(round < 5) setTimeout(function(){ attempt(round + 1); }, 800);
-              else { settled = true; done(false); }
+            if(++failed >= servers.length && !settled){
+              if(round < 2) setTimeout(function(){ ntfyAttempt(round + 1); }, 800);
+              else finish(false);
             }
           });
       });
     }
-    attempt(1);
-  } else done(false);
+    serverAttempt(1);
   }
-  // رقم الزبون هو الرقم الرسمي نفسه عند صاحب المقهى: نتحقق أولًا من
-  // الأرقام المستعملة حديثًا حتى لا يتكرر الرقم بين زبونين أبدًا
-  if(wantApp && claimedInvoice > 0){
-    var checked = false, doneChecks = 0;
-    var go = function(){ if(!checked){ checked = true; proceed(); } };
-    setTimeout(go, 3000);
-    fetch('https://tawlati-server.faylox-contact.workers.dev/orders?cafe=' + MENU.topic + '&since=' + (Math.floor(Date.now()/1000) - 3600))
-      .then(function(r){ return r.json(); })
-      .then(function(j){
-        (j.messages || []).forEach(function(m){
-          var seen = m.invNo || m.inv || 0;
-          if(seen >= claimedInvoice) claimedInvoice = seen + 1;
-        });
-        if(++doneChecks >= 3) go();
-      }).catch(function(){ if(++doneChecks >= 3) go(); });
-    ['https://ntfy.adminforge.de/','https://ntfy.mzte.de/'].forEach(function(srv){
-      fetch(srv + MENU.topic + '/json?poll=1&since=' + (Math.floor(Date.now()/1000) - 3600))
-        .then(function(r){ return r.text(); })
-        .then(function(txt){
-          txt.split('\n').forEach(function(line){
-            if(!line.trim()) return;
-            try{
-              var ev = JSON.parse(JSON.parse(line).message || '{}');
-              var seen = ev.invNo || ev.inv || 0;
-              if(seen >= claimedInvoice) claimedInvoice = seen + 1;
-            }catch(e){}
-          });
-          if(++doneChecks >= 3) go();
-        }).catch(function(){ if(++doneChecks >= 3) go(); });
-    });
-  } else proceed();
+  proceed();
 }
 var lastOrder = null;
 function invoiceDate(t){
