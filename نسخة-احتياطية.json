@@ -1,1 +1,1 @@
-{"orders":[],"invCounter":0,"clearedAt":1798377188013}
+{"orders":[{"id":1798379793524,"cafe":"الأصالة","table":"1","customer":"","note":"","items":[{"name":"قهوة","qty":2,"price":11},{"name":"كابتشينو","qty":1,"price":15}],"total":37,"currency":"درهم","time":1798379793524,"done":false,"inv":1,"invCode":"20261227-135633-1"}],"invCounter":1,"clearedAt":1798377188013}
