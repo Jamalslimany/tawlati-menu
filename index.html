@@ -23,7 +23,7 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 .wifi.big .pass{font-size:24px}
 .wifi button{margin-inline-start:auto;background:#C98A3D;color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:800;font-family:inherit;cursor:pointer}
 .badge{display:inline-block;background:#C98A3D;color:#fff;font-weight:700;border-radius:999px;padding:7px 16px;margin-top:14px;font-size:15px;cursor:pointer}
-.search{width:100%;margin-top:16px;padding:14px 16px;border:1px solid #F0E2D0;border-radius:16px;font-size:16px;background:#fff;outline:none}
+.search{width:100%;margin-top:16px;padding:14px 16px;border:1px solid #F0E2D0;border-radius:16px;font-size:16px;background:#fff;color:#2E211A;caret-color:#2E211A;font-family:inherit;outline:none}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid #F0E2D0;background:#fff;color:#4A2E1F;font-weight:700;border-radius:999px;padding:9px 18px;font-size:15px;cursor:pointer}
@@ -48,7 +48,7 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 .line{display:flex;justify-content:space-between;padding:7px 0;font-size:16px}
 .total{display:flex;justify-content:space-between;font-weight:800;font-size:19px;border-top:1px solid #F0E2D0;margin-top:10px;padding-top:12px}
 .total b{color:#C98A3D}
-.sheet input{width:100%;margin-top:12px;padding:14px 16px;border:1px solid #F0E2D0;border-radius:16px;font-size:16px;background:#fff;outline:none}
+.sheet input{width:100%;margin-top:12px;padding:14px 16px;border:1px solid #F0E2D0;border-radius:16px;font-size:16px;background:#fff;color:#2E211A;caret-color:#2E211A;font-family:inherit;outline:none}
 .send{width:100%;margin-top:18px;padding:17px;border:none;border-radius:18px;background:linear-gradient(90deg,#E8B06A,#C98A3D);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
 .send.wa{background:#22B45E}
 .back{width:100%;margin-top:10px;padding:13px;border:1px solid #F0E2D0;border-radius:16px;background:#fff;color:#4A2E1F;font-size:16px;font-weight:700;cursor:pointer}
@@ -144,7 +144,7 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 <div class="toast" id="toast"></div>
 
 <script>
-var MENU = {"cafe":"الأصالة","whatsapp":"212629069551","currency":"درهم","welcome":"أهلًا بك! اختر ما يعجبك وسنحضّره لك فورًا ☕","wifiName":"Faylox","wifiPass":"Faylox2012","channel":"app","topic":"tawlati-24dbfe13fd5fda46c712356a","updatedAt":1798483999263,"source":"phone","rev":2,"deletedPids":[],"products":[{"name":"قهوة","price":11,"cat":"قهوة","desc":"","available":true,"pid":"lg-4072eba7","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-3.jpg"]},{"name":"كابتشينو","price":15,"cat":"قهوة","desc":"","available":true,"pid":"lg-d52816a3","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-3.jpg"]},{"name":"كافي كريم","price":12,"cat":"قهوة","desc":"","available":true,"pid":"lg-f13e6f37","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-3.jpg"]},{"name":"كوكا كولا","price":13,"cat":"مشروبات باردة","desc":"","available":true,"pid":"lg-06523eb3","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-3.jpg"]},{"name":"موخيطو ولماس","price":13,"cat":"مشروبات باردة","desc":"","available":true,"pid":"lg-304645d3","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-3.jpg"]},{"name":"فطور نورمال","price":24,"cat":"فطور ومخبوزات","desc":"","available":true,"pid":"lg-e930f7ee","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-3.jpg"]},{"name":"فطور فاسي","price":28,"cat":"فطور ومخبوزات","desc":"","available":true,"pid":"lg-b032dd30","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-3.jpg"]}]};
+var MENU = {"cafe":"الأصالة","whatsapp":"212629069551","currency":"درهم","welcome":"أهلًا بك! اختر ما يعجبك وسنحضّره لك فورًا ☕","wifiName":"Faylox","wifiPass":"Faylox2012","channel":"app","topic":"tawlati-24dbfe13fd5fda46c712356a","updatedAt":1798486177821,"source":"phone","rev":2,"deletedPids":[],"products":[{"name":"قهوة","price":11,"cat":"قهوة","desc":"","available":true,"pid":"lg-4072eba7","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-3.jpg"]},{"name":"كابتشينو","price":15,"cat":"قهوة","desc":"","available":true,"pid":"lg-d52816a3","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-3.jpg"]},{"name":"كافي كريم","price":12,"cat":"قهوة","desc":"","available":true,"pid":"lg-f13e6f37","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-3.jpg"]},{"name":"كوكا كولا","price":13,"cat":"مشروبات باردة","desc":"","available":true,"pid":"lg-06523eb3","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-3.jpg"]},{"name":"موخيطو ولماس","price":13,"cat":"مشروبات باردة","desc":"","available":true,"pid":"lg-304645d3","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-3.jpg"]},{"name":"فطور نورمال","price":24,"cat":"فطور ومخبوزات","desc":"","available":true,"pid":"lg-e930f7ee","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-3.jpg"]},{"name":"فطور فاسي","price":28,"cat":"فطور ومخبوزات","desc":"","available":true,"pid":"lg-b032dd30","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-3.jpg"]}]};
 MENU.products = MENU.products.filter(function(p){ return p.available !== false; });
 // تحديث ذاتي: إن كانت هذه النسخة قديمة من ذاكرة المتصفح، اجلب الأحدث فورًا
 (function(){
@@ -307,6 +307,9 @@ function detailChg(d){
 }
 function closeDetail(){ document.getElementById('detailOverlay').style.display = 'none'; }
 function chg(i,d){
+  if(d>0 && !cart[i] && Object.keys(cart).length>=50){
+    toast('الحد الأقصى 50 منتجًا مختلفًا في الطلب الواحد'); return;
+  }
   cart[i] = (cart[i]||0) + d;
   if(cart[i] > 99) cart[i] = 99; // حد الكمية لكل منتج (الخادم يرفض أكثر)
   if(cart[i] <= 0) delete cart[i];
@@ -614,13 +617,13 @@ function invoicePngNow(){
   x.fillText('🪑 الطاولة: ' + o.table, W-60, y); y += 52;
   x.fillStyle = '#8A7663'; x.font = '32px system-ui, Tahoma, sans-serif';
   x.fillText('🕐 ' + invoiceDate(o.time), W-60, y); y += 52;
-  if(o.customer){ x.fillText('👤 ' + o.customer, W-60, y); y += 52; }
-  if(o.note){ x.fillText('📝 ' + o.note, W-60, y); y += 52; }
+  if(o.customer){ x.fillText('👤 ' + o.customer, W-60, y,780); y += 52; }
+  if(o.note){ x.fillText('📝 ' + o.note, W-60, y,780); y += 52; }
   y += 18; x.fillStyle = '#F0E2D0'; x.fillRect(60, y, W-120, 3); y += 58;
   o.items.forEach(function(it){
     x.textAlign = 'right'; x.fillStyle = '#2E211A';
     x.font = '36px system-ui, Tahoma, sans-serif';
-    x.fillText(it.name + '  × ' + it.qty, W-60, y);
+    x.fillText(it.name + '  × ' + it.qty, W-60, y, 560);
     x.textAlign = 'left'; x.fillStyle = '#C98A3D';
     x.font = 'bold 36px system-ui, Tahoma, sans-serif';
     x.fillText(money(it.price*it.qty), 60, y);
