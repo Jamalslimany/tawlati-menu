@@ -73,6 +73,8 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 .wifiScreen button{background:#C98A3D;color:#fff;border:0;border-radius:999px;padding:15px 34px;font-size:19px;font-weight:800;font-family:inherit;cursor:pointer;margin:6px}
 .wifiScreen .ghost{background:transparent;border:1.5px solid #E8B06A;color:#E8B06A}
 .foot{text-align:center;color:#B9A58E;font-size:13px;margin-top:28px}
+.pending{display:none;background:#FFF3D6;border:2px solid #C98A3D;border-radius:18px;padding:16px;margin-top:16px;font-weight:700;line-height:1.7}
+.pending button{width:100%;margin-top:12px;padding:14px;border:none;border-radius:14px;background:#2A1A12;color:#FFF7EC;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
 .invoice{background:#fff;border:1.5px solid #F0E2D0;border-radius:20px;padding:20px;margin-top:14px}
 .invoice .ihead{text-align:center;border-bottom:2px dashed #F0E2D0;padding-bottom:12px;margin-bottom:12px}
 .invoice .ihead b{font-size:20px;color:#2A1A12}
@@ -88,6 +90,7 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
   <div class="wifi" id="wifi" style="display:none"></div>
   <span class="badge" id="tableBadge" onclick="askTable()"></span>
 </div>
+<div class="pending" id="pendingBanner"></div>
 <input class="search" id="search" placeholder="🔍 ابحث عن مشروب أو طبق…" oninput="render()">
 <div class="chips" id="chips"></div>
 <div id="list"></div>
@@ -141,7 +144,7 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 <div class="toast" id="toast"></div>
 
 <script>
-var MENU = {"cafe":"الأصالة","whatsapp":"212629069551","currency":"درهم","welcome":"أهلًا بك! اختر ما يعجبك وسنحضّره لك فورًا ☕","wifiName":"Faylox","wifiPass":"Faylox2012","channel":"app","topic":"tawlati-24dbfe13fd5fda46c712356a","updatedAt":1798471991393,"source":"phone","nextInvoice":25,"products":[{"name":"قهوة","price":11,"cat":"قهوة","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-3.jpg"]},{"name":"كابتشينو","price":15,"cat":"قهوة","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-3.jpg"]},{"name":"كافي كريم","price":12,"cat":"قهوة","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-3.jpg"]},{"name":"كوكا كولا","price":13,"cat":"مشروبات باردة","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-3.jpg"]},{"name":"موخيطو ولماس","price":13,"cat":"مشروبات باردة","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-3.jpg"]},{"name":"فطور نورمال","price":24,"cat":"فطور ومخبوزات","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-3.jpg"]},{"name":"فطور فاسي","price":28,"cat":"فطور ومخبوزات","desc":"","available":true,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-3.jpg"]}]};
+var MENU = {"cafe":"الأصالة","whatsapp":"212629069551","currency":"درهم","welcome":"أهلًا بك! اختر ما يعجبك وسنحضّره لك فورًا ☕","wifiName":"Faylox","wifiPass":"Faylox2012","channel":"app","topic":"tawlati-24dbfe13fd5fda46c712356a","updatedAt":1798475784035,"source":"phone","rev":2,"deletedPids":[],"products":[{"name":"قهوة","price":11,"cat":"قهوة","desc":"","available":true,"pid":"lg-4072eba7","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-3.jpg"]},{"name":"كابتشينو","price":15,"cat":"قهوة","desc":"","available":true,"pid":"lg-d52816a3","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-3.jpg"]},{"name":"كافي كريم","price":12,"cat":"قهوة","desc":"","available":true,"pid":"lg-f13e6f37","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-3.jpg"]},{"name":"كوكا كولا","price":13,"cat":"مشروبات باردة","desc":"","available":true,"pid":"lg-06523eb3","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-3.jpg"]},{"name":"موخيطو ولماس","price":13,"cat":"مشروبات باردة","desc":"","available":true,"pid":"lg-304645d3","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-3.jpg"]},{"name":"فطور نورمال","price":24,"cat":"فطور ومخبوزات","desc":"","available":true,"pid":"lg-e930f7ee","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-3.jpg"]},{"name":"فطور فاسي","price":28,"cat":"فطور ومخبوزات","desc":"","available":true,"pid":"lg-b032dd30","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-3.jpg"]}]};
 MENU.products = MENU.products.filter(function(p){ return p.available !== false; });
 // تحديث ذاتي: إن كانت هذه النسخة قديمة من ذاكرة المتصفح، اجلب الأحدث فورًا
 (function(){
@@ -151,9 +154,12 @@ MENU.products = MENU.products.filter(function(p){ return p.available !== false; 
       .then(function(r){ return r.text(); })
       .then(function(html){
         var m = html.match(/"updatedAt":(\d+)/);
-        if(m && MENU.updatedAt && Number(m[1]) > MENU.updatedAt){
+        var rv = html.match(/"rev":(\d+)/);
+        var newer = (rv && MENU.rev && Number(rv[1]) > MENU.rev) ||
+          (m && MENU.updatedAt && Number(m[1]) > MENU.updatedAt);
+        if(newer){
           sessionStorage.setItem('tawlatiFresh','1');
-          location.replace(location.pathname + '?t=' + encodeURIComponent(table) + '&v=' + m[1] + location.hash);
+          location.replace(location.pathname + '?t=' + encodeURIComponent(table) + '&v=' + (rv ? rv[1] : m[1]) + location.hash);
         }
       }).catch(function(){});
   }catch(e){}
@@ -335,8 +341,10 @@ function orderText(name, note){
   return lines.join('\n');
 }
 function sendBtnLabel(){
-  // الإرسال للخادم أولًا دائمًا؛ واتساب نسخة داخل الفاتورة بعد القبول
-  return 'إرسال الطلب إلى المقهى ☕';
+  // الإرسال للخادم أولًا دائمًا؛ واتساب نسخة داخل الفاتورة بعد القبول.
+  // محاولة سابقة لم تُؤكَّد: الزر يعيد نفس الطلب بنفس المعرّف
+  return pendingAttempt ? 'إعادة المحاولة بنفس الطلب ☕'
+                        : 'إرسال الطلب إلى المقهى ☕';
 }
 // معرّف طلب قوي عشوائي لا وقت فقط: تصادم الوقت وحده كان يجعل طلبًا
 // حقيقيًا «مكررًا» عند الخادم فيُقال لصاحبه وصل وهو لم يصل
@@ -381,7 +389,7 @@ function sendOrder(){
   var invoiceCode = cd.getUTCFullYear() + pad(cd.getUTCMonth()+1) + pad(cd.getUTCDate()) + '-' +
     pad(cd.getUTCHours()) + pad(cd.getUTCMinutes()) + pad(cd.getUTCSeconds()) + '-' + table +
     '-' + String(orderId).split('-')[1].slice(0,6);
-  btn.disabled = true; btn.textContent = 'جارٍ الإرسال…';
+  btn.disabled = true; btn.textContent = 'جارٍ الإرسال… لا تغلق الصفحة';
   function restoreBtn(){ btn.disabled = false; btn.textContent = sendBtnLabel(); }
   function showOrderInvoice(appOk){
     closeSheet();
@@ -390,7 +398,7 @@ function sendOrder(){
       invoiceCode: invoiceCode, invoiceNo: serverInvNo,
       // رابط واتساب لا يُبنى إلا بعد قبول الخادم ورقمه الرسمي
       waUrl: (appOk && wantWa && serverInvNo) ? 'https://wa.me/' + MENU.whatsapp + '?text=' + encodeURIComponent(orderText(name,note) + '\n🧾 فاتورة رقم: ' + String(serverInvNo).padStart(3,'0')) : ''};
-    if(appOk){ cart = {}; pendingAttempt = null; render(); }
+    if(appOk){ cart = {}; pendingAttempt = null; clearPendingOrder(); render(); }
     showInvoice(appOk);
   }
   var payload = JSON.stringify({
@@ -398,54 +406,145 @@ function sendOrder(){
     items: items.map(function(it){ return [it.name, it.qty, it.price]; }),
     total: cartTotal(), currency: MENU.currency, time: orderTime, invCode: invoiceCode, invNo: 0
   });
-  var settled = false;
-  // الخادم وحده قناة الطلب: لا قناة احتياطية تتجاوز مطابقة الأسعار أو
-  // إيقاف المقهى. الفشل رسالة صادقة والسلة باقية لإعادة المحاولة.
-  function serverAttempt(round){
-    if(settled) return;
-    btn.textContent = round > 1 ? 'جارٍ الإرسال… محاولة ' + round : 'جارٍ الإرسال…';
+  // حفظ المحاولة قبل الإرسال: لو أُغلقت الصفحة أو انقطع الرد،
+  // إعادة فتحها تعرض التحقق بنفس المعرّف فيعود نفس رقم الفاتورة
+  savePendingOrder({payload: payload, topic: MENU.topic, table: table,
+    name: name, note: note, items: items, total: cartTotal(),
+    time: orderTime, invoiceCode: invoiceCode, savedAt: Date.now()});
+  postOrder(payload, btn, function(res){
+    restoreBtn();
+    if(res.kind === 'ok'){
+      serverInvNo = res.invNo;
+      showOrderInvoice(true);
+    } else if(res.kind === 'unavailable'){
+      clearPendingOrder(); pendingAttempt = null; restoreBtn();
+      toast(res.message || 'المقهى غير متاح مؤقتًا');
+    } else if(res.kind === 'price'){
+      clearPendingOrder(); pendingAttempt = null; restoreBtn();
+      toast('تغيّرت أسعار القائمة — حدّث الصفحة ثم حاول مجددًا');
+    } else if(res.kind === 'rejected'){
+      clearPendingOrder(); pendingAttempt = null; restoreBtn();
+      toast('تعذّر إرسال الطلب — راجع رقم الطاولة والأصناف ثم حاول مجددًا');
+    } else {
+      // لا نجاح مزيف ولا مسار واتساب بديل، والسلة والمحاولة باقيتان:
+      // قد يكون الطلب وصل وانقطع الرد فقط، فإعادة المحاولة بنفس
+      // المعرّف تسترجع رقمه ولا تنشئ طلبًا ثانيًا
+      restoreBtn();
+      toast(res.rateLimited
+        ? 'المقهى مشغول الآن ولم نؤكد طلبك بعد — انتظر لحظات ثم اضغط «إعادة المحاولة بنفس الطلب»، ولا ترسل طلبًا جديدًا'
+        : 'لم نستطع تأكيد وصول طلبك بعد، وقد يكون وصل فعلًا وانقطع الرد — اضغط «إعادة المحاولة بنفس الطلب» لمعرفة رقمه، ولا ترسل طلبًا جديدًا حتى تتأكد');
+    }
+  });
+}
+// إرسال بمهلة وتراجع متدرج واهتزاز عشوائي بسيط، وبنفس المعرّف
+// دائمًا: تكرار آمن عند الخادم يعيد نفس الرقم دون طلب مكرر.
+// النتيجة: ok/unavailable/price/rejected/unknown — والفشل الشبكي
+// وحده unknown (قد يكون وصل)، والرفض الصريح من الخادم نهائي.
+function postOrder(payload, btn, done){
+  var delays = [1000, 2500, 5000, 9000];
+  var maxAttempts = 5;
+  function attempt(round){
+    if(btn) btn.textContent = round > 1
+      ? 'جارٍ الإرسال… محاولة ' + round + ' — لا تغلق الصفحة'
+      : 'جارٍ الإرسال… لا تغلق الصفحة';
     var ctrl = ('AbortController' in window) ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
-    fetch('https://tawlati-server.faylox-contact.workers.dev/order?cafe=' + MENU.topic, {method:'POST', headers:{'content-type':'application/json'}, body: payload, signal: ctrl ? ctrl.signal : undefined})
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 10000) : null;
+    fetch('https://tawlati-server.faylox-contact.workers.dev/order?cafe=' + MENU.topic,
+        {method:'POST', headers:{'content-type':'application/json'},
+         body: payload, signal: ctrl ? ctrl.signal : undefined})
       .then(function(r){
         return r.json().catch(function(){ return {}; })
-          .then(function(j){ return {status: r.status, j: j}; });
+          .then(function(j){ return {status: r.status, j: j,
+            retryAfter: Number(r.headers.get('Retry-After')) || 0}; });
       })
       .then(function(res){
         if(timer) clearTimeout(timer);
-        if(res.j && res.j.ok && res.j.invNo){
-          settled = true; serverInvNo = res.j.invNo;
-          restoreBtn(); showOrderInvoice(true);
-        } else if(res.j && res.j.error === 'cafe-unavailable'){
-          settled = true; restoreBtn();
-          toast(res.j.message || 'المقهى غير متاح مؤقتًا');
-        } else if(res.j && res.j.error === 'price-changed'){
-          settled = true; restoreBtn();
-          toast('تغيّرت أسعار القائمة — حدّث الصفحة ثم حاول مجددًا');
-        } else if(res.status >= 400 && res.status < 500 && res.status !== 429){
-          settled = true; restoreBtn();
-          toast('تعذّر إرسال الطلب — راجع رقم الطاولة والأصناف ثم حاول مجددًا');
-        } else if(round < 3){
-          setTimeout(function(){ serverAttempt(round + 1); }, round === 1 ? 800 : 2000);
-        } else {
-          settled = true; restoreBtn();
-          // لا نجاح مزيف ولا مسار واتساب بديل: السلة باقية لإعادة
-          // المحاولة بنفس المعرّف فيعيد الخادم نفس الرقم إن كان وصل
-          toast(res.status === 429
-            ? 'المقهى مشغول الآن — حاول مجددًا بعد لحظات، طلبك محفوظ في السلة'
-            : 'تعذّر تأكيد الطلب، تحقق من الاتصال وحاول مجددًا — طلبك محفوظ في السلة');
+        if(res.j && res.j.ok && res.j.invNo)
+          return done({kind:'ok', invNo: res.j.invNo});
+        if(res.j && res.j.error === 'cafe-unavailable')
+          return done({kind:'unavailable', message: res.j.message});
+        if(res.j && res.j.error === 'price-changed')
+          return done({kind:'price'});
+        if(res.status === 429){
+          if(round < maxAttempts + 1){
+            var wait = Math.min(Math.max(res.retryAfter, 2), 20) * 1000;
+            return setTimeout(function(){ attempt(round + 1); }, wait);
+          }
+          return done({kind:'unknown', rateLimited: true});
         }
+        if(res.status >= 400 && res.status < 500)
+          return done({kind:'rejected'});
+        retry(round, false);
       })
       .catch(function(){
         if(timer) clearTimeout(timer);
-        if(round < 3) setTimeout(function(){ serverAttempt(round + 1); }, round === 1 ? 800 : 2000);
-        else {
-          settled = true; restoreBtn();
-          toast('تعذّر تأكيد الطلب، تحقق من الاتصال وحاول مجددًا — طلبك محفوظ في السلة');
-        }
+        retry(round, false);
       });
   }
-  serverAttempt(1);
+  function retry(round, rateLimited){
+    if(round < maxAttempts){
+      var wait = delays[round - 1] + Math.floor(Math.random() * 400);
+      setTimeout(function(){ attempt(round + 1); }, wait);
+    } else done({kind:'unknown', rateLimited: rateLimited});
+  }
+  attempt(1);
+}
+// محاولة لم تُؤكَّد محفوظة في جلسة المتصفح فقط (لا تبقى بعد إغلاقه
+// نهائيًا): إعادة فتح الصفحة تعرض التحقق منها بنفس المعرّف
+var PENDING_KEY = 'tawlatiPendingOrder';
+function savePendingOrder(o){
+  try{ sessionStorage.setItem(PENDING_KEY, JSON.stringify(o)); }catch(e){}
+}
+function clearPendingOrder(){
+  try{ sessionStorage.removeItem(PENDING_KEY); }catch(e){}
+  var b = document.getElementById('pendingBanner');
+  if(b) b.style.display = 'none';
+}
+function loadPendingOrder(){
+  try{
+    var o = JSON.parse(sessionStorage.getItem(PENDING_KEY) || 'null');
+    if(!o || o.topic !== MENU.topic || !o.payload) return null;
+    if(Date.now() - (o.savedAt || 0) > 2 * 3600000){ clearPendingOrder(); return null; }
+    return o;
+  }catch(e){ return null; }
+}
+function showPendingBanner(){
+  var o = loadPendingOrder();
+  var b = document.getElementById('pendingBanner');
+  if(!o || !b) return;
+  b.innerHTML = '⏳ لديك طلب سابق لم نؤكد وصوله بعد (طاولة ' + esc(o.table) +
+    '). قد يكون وصل إلى المقهى وانقطع الرد فقط.' +
+    '<button id="pendingCheck" onclick="recoverPending()">التحقق من طلبي واسترجاع رقمه</button>';
+  b.style.display = 'block';
+}
+function recoverPending(){
+  var o = loadPendingOrder();
+  if(!o){ clearPendingOrder(); return; }
+  var btn = document.getElementById('pendingCheck');
+  if(btn) btn.disabled = true;
+  postOrder(o.payload, btn, function(res){
+    if(res.kind === 'ok'){
+      clearPendingOrder();
+      var wantWa = (MENU.channel === 'whatsapp' || MENU.channel === 'both') && MENU.whatsapp;
+      lastOrder = {id: '', cafe: MENU.cafe, table: o.table, customer: o.name,
+        note: o.note, items: o.items, total: o.total, currency: MENU.currency,
+        time: o.time, invoiceCode: o.invoiceCode, invoiceNo: res.invNo,
+        waUrl: (wantWa && res.invNo) ? 'https://wa.me/' + MENU.whatsapp +
+          '?text=' + encodeURIComponent('☕ طلب — ' + MENU.cafe +
+            '\n🪑 الطاولة: ' + o.table +
+            '\n🧾 فاتورة رقم: ' + String(res.invNo).padStart(3,'0')) : ''};
+      showInvoice(true);
+    } else if(res.kind === 'unknown'){
+      if(btn){ btn.disabled = false;
+        btn.textContent = 'لم نؤكد بعد — اضغط للتحقق مجددًا بنفس الطلب'; }
+      toast('لم نستطع تأكيد طلبك بعد، وقد يكون وصل فعلًا — حاول التحقق مجددًا بعد لحظات ولا ترسل طلبًا جديدًا');
+    } else {
+      clearPendingOrder();
+      toast(res.kind === 'unavailable'
+        ? (res.message || 'المقهى غير متاح مؤقتًا')
+        : 'طلبك السابق لم يصل — يمكنك إرسال طلب جديد من القائمة');
+    }
+  });
 }
 var lastOrder = null;
 /* توقيت المغرب بجدول محدّث: قواعد توقيت الأجهزة القديمة تعطي +01 خطأً
@@ -545,6 +644,7 @@ function invoicePngNow(){
 }
 
 render();
+showPendingBanner();
 </script>
 </body>
 </html>
