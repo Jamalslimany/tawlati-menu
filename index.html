@@ -12,47 +12,48 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 input{user-select:text;-webkit-user-select:text}
-body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;margin:0 auto}
-.hero{background:linear-gradient(135deg,#2A1A12,#4A2E1F 60%,#6B4226);color:#FFF7EC;border-radius:26px;padding:24px 22px;box-shadow:0 10px 28px rgba(42,26,18,.28)}
-.hero h1{font-size:28px}
+input::placeholder{color:#7A6350;opacity:1}
+body{background:radial-gradient(900px 420px at 85% -80px,#F7E3C2,transparent),linear-gradient(180deg,#FFFBF3,#FFF3E0);color:#2E211A;padding:16px 16px 120px;max-width:640px;margin:0 auto}
+.hero{background:radial-gradient(420px 220px at 90% -40px,rgba(232,176,106,.45),transparent),linear-gradient(135deg,#170D07,#2A1A12 45%,#6B4226);color:#FFF7EC;border:1px solid rgba(232,176,106,.45);border-radius:30px;padding:28px 24px;box-shadow:0 16px 38px rgba(42,26,18,.32)}
+.hero h1{font-size:31px;letter-spacing:.2px}
 .hero .welcome{color:#E8B06A;margin-top:6px;font-size:15px}
 .wifi{margin-top:14px;background:rgba(232,176,106,.16);border:1.5px solid #C98A3D;border-radius:16px;padding:10px 14px;font-size:15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .wifi b{color:#E8B06A}
 .wifi .pass{font-weight:800;letter-spacing:.5px}
 .wifi.big{font-size:19px;padding:18px;border-width:2.5px;background:rgba(201,138,61,.35)}
 .wifi.big .pass{font-size:24px}
-.wifi button{margin-inline-start:auto;background:#C98A3D;color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:800;font-family:inherit;cursor:pointer}
-.badge{display:inline-block;background:#C98A3D;color:#fff;font-weight:700;border-radius:999px;padding:7px 16px;margin-top:14px;font-size:15px;cursor:pointer}
-.search{width:100%;margin-top:16px;padding:14px 16px;border:1px solid #F0E2D0;border-radius:16px;font-size:16px;background:#fff;color:#2E211A;caret-color:#2E211A;font-family:inherit;outline:none}
+.wifi button{margin-inline-start:auto;background:#8A5A24;color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:800;font-family:inherit;cursor:pointer}
+.badge{display:inline-block;background:#8A5A24;color:#fff;font-weight:700;border-radius:999px;padding:7px 16px;margin-top:14px;font-size:15px;cursor:pointer}
+.search{width:100%;margin-top:18px;padding:15px 17px;border:1.5px solid #EAD9C2;border-radius:18px;font-size:16px;background:#fff;color:#2E211A;caret-color:#2E211A;font-family:inherit;outline:none;box-shadow:0 6px 18px rgba(74,46,31,.08)}.search:focus{border-color:#C98A3D;box-shadow:0 0 0 4px rgba(201,138,61,.18)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid #F0E2D0;background:#fff;color:#4A2E1F;font-weight:700;border-radius:999px;padding:9px 18px;font-size:15px;cursor:pointer}
-.chip.on{background:#2A1A12;color:#fff;border-color:#2A1A12}
-.card{display:flex;gap:14px;cursor:pointer;background:#fff;border:1px solid #F0E2D0;border-radius:22px;padding:14px;margin-top:14px;box-shadow:0 3px 12px rgba(42,26,18,.06);align-items:center}
+.chip.on{background:linear-gradient(90deg,#E8B06A,#C98A3D);color:#21130B;border-color:#C98A3D;box-shadow:0 6px 16px rgba(201,138,61,.35)}
+.card{display:flex;gap:14px;cursor:pointer;background:linear-gradient(180deg,#fff,#FFFCF6);border:1px solid #EAD9C2;border-radius:24px;padding:15px;margin-top:14px;box-shadow:0 8px 22px rgba(74,46,31,.09);align-items:center;transition:transform .15s,box-shadow .15s}.card:active{transform:scale(.99)}
 .thumb{position:relative;width:86px;height:86px;border-radius:18px;flex:0 0 86px;display:flex;align-items:center;justify-content:center;font-size:38px;color:#fff;overflow:hidden;background:linear-gradient(135deg,#C98A3D,#8A5A24)}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .info{flex:1;min-width:0}
 .info h3{font-size:18px}
-.desc{color:#8A7663;font-size:14px;margin-top:3px}
-.price{color:#C98A3D;font-weight:800;font-size:18px;margin-top:8px}
+.desc{color:#75604C;font-size:14px;margin-top:3px}
+.price{color:#8A5A24;font-weight:800;font-size:18px;margin-top:8px}
 .cat{display:inline-block;background:#FBEEDC;color:#4A2E1F;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;margin-inline-start:8px;vertical-align:middle}
 .stepper{display:flex;flex-direction:column;align-items:center;gap:4px}
 .stepper button{width:40px;height:40px;border-radius:50%;border:1px solid #F0E2D0;background:#FBEEDC;color:#4A2E1F;font-size:22px;font-weight:800;cursor:pointer;line-height:1}
-.stepper button.plus{background:linear-gradient(90deg,#E8B06A,#C98A3D);color:#fff;border:none}
+.stepper button.plus{background:linear-gradient(90deg,#E8B06A,#C98A3D);color:#2A1A12;border:none}
 .qty{font-weight:800;font-size:18px;min-height:24px}
-.cartbar{position:fixed;bottom:16px;inset-inline:16px;max-width:608px;margin:0 auto;background:#2A1A12;color:#FFF7EC;border-radius:22px;padding:16px 20px;display:none;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 12px 30px rgba(42,26,18,.4);z-index:5}
+.cartbar{position:fixed;bottom:16px;inset-inline:16px;max-width:608px;margin:0 auto;background:linear-gradient(135deg,#170D07,#4A2E1F);border:1px solid rgba(232,176,106,.5);color:#FFF7EC;border-radius:22px;padding:16px 20px;display:none;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 12px 30px rgba(42,26,18,.4);z-index:5}
 .cartbar .go{color:#E8B06A}
 .overlay{position:fixed;inset:0;background:rgba(42,26,18,.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
-.sheet{background:#FFF7EC;width:100%;max-width:640px;border-radius:26px 26px 0 0;padding:24px 22px 30px;max-height:88vh;overflow-y:auto}
+.sheet{background:linear-gradient(180deg,#FFFBF3,#FFF3E0);width:100%;max-width:640px;border-radius:30px 30px 0 0;padding:26px 22px 30px;max-height:88vh;overflow-y:auto;box-shadow:0 -12px 40px rgba(42,26,18,.25)}
 .sheet h2{font-size:22px;margin-bottom:6px}
 .line{display:flex;justify-content:space-between;padding:7px 0;font-size:16px}
 .total{display:flex;justify-content:space-between;font-weight:800;font-size:19px;border-top:1px solid #F0E2D0;margin-top:10px;padding-top:12px}
-.total b{color:#C98A3D}
+.total b{color:#8A5A24}
 .sheet input{width:100%;margin-top:12px;padding:14px 16px;border:1px solid #F0E2D0;border-radius:16px;font-size:16px;background:#fff;color:#2E211A;caret-color:#2E211A;font-family:inherit;outline:none}
-.send{width:100%;margin-top:18px;padding:17px;border:none;border-radius:18px;background:linear-gradient(90deg,#E8B06A,#C98A3D);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.send{width:100%;margin-top:18px;padding:17px;border:none;border-radius:19px;background:linear-gradient(90deg,#E8B06A,#C98A3D);color:#21130B;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(201,138,61,.38)}
 .send.wa{background:#22B45E}
 .back{width:100%;margin-top:10px;padding:13px;border:1px solid #F0E2D0;border-radius:16px;background:#fff;color:#4A2E1F;font-size:16px;font-weight:700;cursor:pointer}
-.empty{text-align:center;color:#8A7663;padding:44px 0;font-size:17px}
+.empty{text-align:center;color:#75604C;padding:44px 0;font-size:17px}
 .toast{position:fixed;top:18px;inset-inline:16px;max-width:608px;margin:0 auto;background:#2A1A12;color:#FFF7EC;border-radius:16px;padding:15px 18px;font-weight:700;display:none;z-index:20;text-align:center;box-shadow:0 10px 26px rgba(42,26,18,.4)}
 .detailImg{position:relative;width:100%;height:260px;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:96px;color:#fff;background:linear-gradient(135deg,#C98A3D,#8A5A24)}
 .detailImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -63,22 +64,22 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 .detailRow{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
 .detailStepper{display:flex;align-items:center;gap:14px}
 .detailStepper button{width:46px;height:46px;border-radius:50%;border:1px solid #F0E2D0;background:#FBEEDC;color:#4A2E1F;font-size:24px;font-weight:800;cursor:pointer;line-height:1}
-.detailStepper button.plus{background:linear-gradient(90deg,#E8B06A,#C98A3D);color:#fff;border:none}
+.detailStepper button.plus{background:linear-gradient(90deg,#E8B06A,#C98A3D);color:#2A1A12;border:none}
 .detailStepper .qty{font-size:21px;min-width:28px;text-align:center}
 .wifiScreen{position:fixed;inset:0;background:linear-gradient(160deg,#2A1A12,#4A2E1F);color:#FFF7EC;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}
 .wifiScreen .icon{font-size:72px}
 .wifiScreen h2{font-size:30px;margin:14px 0 6px}
 .wifiScreen .ssid{font-size:22px;color:#E8B06A;font-weight:800}
 .wifiScreen .bigpass{font-size:40px;font-weight:900;letter-spacing:1px;background:rgba(255,247,236,.12);border:2px dashed #C98A3D;border-radius:20px;padding:18px 26px;margin:22px 0;word-break:break-all}
-.wifiScreen button{background:#C98A3D;color:#fff;border:0;border-radius:999px;padding:15px 34px;font-size:19px;font-weight:800;font-family:inherit;cursor:pointer;margin:6px}
+.wifiScreen button{background:#8A5A24;color:#fff;border:0;border-radius:999px;padding:15px 34px;font-size:19px;font-weight:800;font-family:inherit;cursor:pointer;margin:6px}
 .wifiScreen .ghost{background:transparent;border:1.5px solid #E8B06A;color:#E8B06A}
-.foot{text-align:center;color:#B9A58E;font-size:13px;margin-top:28px}
+.foot{text-align:center;color:#7A6350;font-size:13px;margin-top:28px}
 .pending{display:none;background:#FFF3D6;border:2px solid #C98A3D;border-radius:18px;padding:16px;margin-top:16px;font-weight:700;line-height:1.7}
 .pending button{width:100%;margin-top:12px;padding:14px;border:none;border-radius:14px;background:#2A1A12;color:#FFF7EC;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
 .invoice{background:#fff;border:1.5px solid #F0E2D0;border-radius:20px;padding:20px;margin-top:14px}
 .invoice .ihead{text-align:center;border-bottom:2px dashed #F0E2D0;padding-bottom:12px;margin-bottom:12px}
 .invoice .ihead b{font-size:20px;color:#2A1A12}
-.invoice .imeta{color:#8A7663;font-size:14px;margin-top:4px}
+.invoice .imeta{color:#75604C;font-size:14px;margin-top:4px}
 @media print{body>*{display:none!important}#invoicePrint{display:block!important;position:static!important;background:#fff!important}#invoicePrint .sheet{box-shadow:none;max-height:none}#invoicePrint button{display:none!important}}
 </style>
 </head>
@@ -144,7 +145,7 @@ body{background:#FFF7EC;color:#2E211A;padding:16px 16px 120px;max-width:640px;ma
 <div class="toast" id="toast"></div>
 
 <script>
-var MENU = {"cafe":"الأصالة","whatsapp":"212629069551","currency":"درهم","welcome":"أهلًا بك! اختر ما يعجبك وسنحضّره لك فورًا ☕","wifiName":"Faylox","wifiPass":"Faylox2012","channel":"app","topic":"tawlati-24dbfe13fd5fda46c712356a","updatedAt":1798487401875,"source":"phone","rev":2,"deletedPids":[],"products":[{"name":"قهوة","price":11,"cat":"قهوة","desc":"","available":true,"pid":"lg-4072eba7","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-3.jpg"]},{"name":"كابتشينو","price":15,"cat":"قهوة","desc":"","available":true,"pid":"lg-d52816a3","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-3.jpg"]},{"name":"كافي كريم","price":12,"cat":"قهوة","desc":"","available":true,"pid":"lg-f13e6f37","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-3.jpg"]},{"name":"كوكا كولا","price":13,"cat":"مشروبات باردة","desc":"","available":true,"pid":"lg-06523eb3","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-3.jpg"]},{"name":"موخيطو ولماس","price":13,"cat":"مشروبات باردة","desc":"","available":true,"pid":"lg-304645d3","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-3.jpg"]},{"name":"فطور نورمال","price":24,"cat":"فطور ومخبوزات","desc":"","available":true,"pid":"lg-e930f7ee","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-3.jpg"]},{"name":"فطور فاسي","price":28,"cat":"فطور ومخبوزات","desc":"","available":true,"pid":"lg-b032dd30","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-3.jpg"]}]};
+var MENU = {"cafe":"الأصالة","whatsapp":"212629069551","currency":"درهم","welcome":"أهلًا بك! اختر ما يعجبك وسنحضّره لك فورًا ☕","wifiName":"Faylox","wifiPass":"Faylox2012","channel":"app","topic":"tawlati-24dbfe13fd5fda46c712356a","updatedAt":1798490112587,"source":"phone","rev":3,"deletedPids":[],"products":[{"name":"قهوة","price":11,"cat":"قهوة","desc":"","available":true,"pid":"lg-4072eba7","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/قهوة-3.jpg"]},{"name":"كابتشينو","price":15,"cat":"قهوة","desc":"","available":true,"pid":"lg-d52816a3","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كابتشينو-3.jpg"]},{"name":"كافي كريم","price":12,"cat":"قهوة","desc":"","available":true,"pid":"lg-f13e6f37","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كافي-كريم-3.jpg"]},{"name":"كوكا كولا","price":13,"cat":"مشروبات باردة","desc":"","available":true,"pid":"lg-06523eb3","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/كوكا-كولا-3.jpg"]},{"name":"موخيطو ولماس","price":13,"cat":"مشروبات باردة","desc":"","available":true,"pid":"lg-304645d3","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/موخيطو-ولماس-3.jpg"]},{"name":"فطور نورمال","price":24,"cat":"فطور ومخبوزات","desc":"","available":true,"pid":"lg-e930f7ee","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-نورمال-3.jpg"]},{"name":"فطور فاسي","price":28,"cat":"فطور ومخبوزات","desc":"","available":true,"pid":"lg-b032dd30","prev":1,"img":"https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","imgs":["https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-2.jpg","https:\/\/Jamalslimany.github.io\/tawlati-menu\/صور\/فطور-فاسي-3.jpg"]}]};
 MENU.products = MENU.products.filter(function(p){ return p.available !== false; });
 // تحديث ذاتي: إن كانت هذه النسخة قديمة من ذاكرة المتصفح، اجلب الأحدث فورًا
 (function(){
@@ -568,7 +569,7 @@ function showInvoice(appOk){
   document.getElementById('invoiceTitle').textContent =
     appOk ? '✓ وصل طلبك إلى المقهى — فاتورتك' : '🧾 فاتورة طلبك';
   var html = '<div class="ihead"><b>☕ ' + esc(o.cafe || 'طاولتي') + '</b>' +
-    '<div class="imeta" id="invNoLine" style="color:#C98A3D;font-weight:800">🧾 ' +
+    '<div class="imeta" id="invNoLine" style="color:#8A5A24;font-weight:800">🧾 ' +
       (o.invoiceNo ? 'فاتورة رقم: ' + String(o.invoiceNo).padStart(3,'0')
                    : 'رمز الفاتورة: ' + esc(o.invoiceCode)) + '</div>' +
     '<div class="imeta">🪑 الطاولة: ' + esc(o.table) + '</div>' +
@@ -611,11 +612,11 @@ function invoicePngNow(){
   var y = 310;
   x.textAlign = 'right'; x.fillStyle = '#2E211A';
   x.font = 'bold 38px system-ui, Tahoma, sans-serif';
-  x.fillStyle = '#C98A3D';
+  x.fillStyle = '#8A5A24';
   x.fillText('🧾 ' + (o.invoiceNo ? 'فاتورة رقم: ' + String(o.invoiceNo).padStart(3,'0') : 'رمز الفاتورة: ' + o.invoiceCode), W-60, y); y += 52;
   x.fillStyle = '#2E211A';
   x.fillText('🪑 الطاولة: ' + o.table, W-60, y); y += 52;
-  x.fillStyle = '#8A7663'; x.font = '32px system-ui, Tahoma, sans-serif';
+  x.fillStyle = '#75604C'; x.font = '32px system-ui, Tahoma, sans-serif';
   x.fillText('🕐 ' + invoiceDate(o.time), W-60, y); y += 52;
   if(o.customer){ x.fillText('👤 ' + o.customer, W-60, y,780); y += 52; }
   if(o.note){ x.fillText('📝 ' + o.note, W-60, y,780); y += 52; }
@@ -624,7 +625,7 @@ function invoicePngNow(){
     x.textAlign = 'right'; x.fillStyle = '#2E211A';
     x.font = '36px system-ui, Tahoma, sans-serif';
     x.fillText(it.name + '  × ' + it.qty, W-60, y, 560);
-    x.textAlign = 'left'; x.fillStyle = '#C98A3D';
+    x.textAlign = 'left'; x.fillStyle = '#8A5A24';
     x.font = 'bold 36px system-ui, Tahoma, sans-serif';
     x.fillText(money(it.price*it.qty), 60, y);
     y += rowH;
@@ -633,10 +634,10 @@ function invoicePngNow(){
   x.textAlign = 'right'; x.fillStyle = '#2E211A';
   x.font = 'bold 42px system-ui, Tahoma, sans-serif';
   x.fillText('المجموع', W-60, y);
-  x.textAlign = 'left'; x.fillStyle = '#C98A3D';
+  x.textAlign = 'left'; x.fillStyle = '#8A5A24';
   x.font = 'bold 46px system-ui, Tahoma, sans-serif';
   x.fillText(money(o.total), 60, y); y += 84;
-  x.textAlign = 'center'; x.fillStyle = '#8A7663';
+  x.textAlign = 'center'; x.fillStyle = '#75604C';
   x.font = '30px system-ui, Tahoma, sans-serif';
   x.fillText('شكرًا لزيارتكم ☕ — طاولتي', W/2, y);
   var a = document.createElement('a');
